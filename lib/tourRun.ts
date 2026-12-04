@@ -45,6 +45,49 @@ export function describeRun(walks: RunWalk[]): RunInfo {
   return { empty: false, pattern, timeLabel: formatTime(time), untilShort: day(last, "short"), untilLong: day(last, "long") };
 }
 
+const dayFmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/** A short run of dated walks in words (Tom 2026-12-04: the Christmas page
+    said "Thu & Fri 6pm, Sat & Sun 2pm, 26 Nov to 20 Dec" while the booking
+    app had no Sundays and nothing after 19 Dec, so it now reads the real
+    walks). Walks must be sorted by date and time. */
+export function describeDates(walks: RunWalk[]) {
+  // Which weekdays run at which time: "Thu & Fri 6pm, Sat 2pm".
+  const byTime = new Map<string, number[]>();
+  for (const w of walks) {
+    const dow = new Date(`${w.date}T12:00:00Z`).getUTCDay();
+    const days = byTime.get(w.time) ?? [];
+    if (!days.includes(dow)) days.push(dow);
+    byTime.set(w.time, days);
+  }
+  const monFirst = (d: number) => (d + 6) % 7;
+  const short = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const slots = Array.from(byTime.entries())
+    .map(([time, days]) => {
+      const sorted = days.sort((a, b) => monFirst(a) - monFirst(b));
+      return { first: monFirst(sorted[0]), label: `${sorted.map((d) => short[d]).join(" & ")} ${formatTime(time)}` };
+    })
+    .sort((a, b) => a.first - b.first)
+    .map((s) => s.label)
+    .join(", ");
+
+  // "Sat 5, Thu 10, Fri 11 and Sat 12 Dec" (month after each month's last date).
+  const dates = Array.from(new Set(walks.map((w) => w.date)));
+  const parts = dates.map((iso, i) => {
+    const month = dayFmt(iso, { month: "short" });
+    const nextMonth = dates[i + 1] ? dayFmt(dates[i + 1], { month: "short" }) : null;
+    return `${dayFmt(iso, { weekday: "short" })} ${dayFmt(iso, { day: "numeric" })}${nextMonth === month ? "" : ` ${month}`}`;
+  });
+
+  // "Saturday 5 December at 2pm, Thursday 10 December at 6pm and ..."
+  const long = andList(walks.map((w) => `${dayFmt(w.date, { weekday: "long", day: "numeric", month: "long" })} at ${formatTime(w.time)}`));
+
+  return { slots, dateList: andList(parts), long };
+}
+
 /** Today's date in Norwich (YYYY-MM-DD). */
 export function londonToday() {
   const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());

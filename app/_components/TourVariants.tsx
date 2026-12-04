@@ -247,7 +247,7 @@ function HeroNext({ c, onDark, tiny }: { c: TourCardData; onDark: boolean; tiny?
   if (c.key === "private" || !c.next)
     return (
       <span className={`block ${tiny ? "mt-1 text-[13px]" : "mt-1.5 text-[13px]"} leading-snug ${muted}`} style={lora}>
-        {c.key === "private" ? "Any day you choose" : c.key === "dark" ? "Selected evenings, 6pm" : c.key === "xmas" ? "Thu to Sun, until 20 Dec" : "Most days, 10:30am"}
+        {c.key === "private" ? "Any day you choose" : c.key === "dark" ? "Selected evenings, 6pm" : c.key === "xmas" ? "Thu to Sat, until 19 Dec" : "Most days, 10:30am"}
       </span>
     );
   // Christmas print is red: a white dot reads better than neon green.

@@ -49,9 +49,10 @@ export function darkUntil(run: DarkRun | undefined, long = false) {
 }
 const bySlug = (slug: string) => tours.find((t) => t.slug === slug)!;
 
-/** A Very Norwich Christmas runs 26 Nov to 20 Dec 2026. */
+/** A Very Norwich Christmas: 26 Nov to 19 Dec 2026, last walk Sat 19 Dec 2pm
+    (booking app, 2026-12-04). The tour page reads its dates live. */
 export const XMAS_HREF = "/tours/a-very-norwich-christmas";
-export const xmasIsOn = () => Date.now() < Date.parse("2026-12-21T00:00:00Z");
+export const xmasIsOn = () => Date.now() < Date.parse("2026-12-20T00:00:00Z");
 
 function tourCards(next: Walks): TourCardData[] {
   const dark = bySlug("dark-history-of-norwich");
@@ -96,7 +97,7 @@ function tourCards(next: Walks): TourCardData[] {
       key: "xmas",
       vibe: "Christmas history",
       name: "A Very Norwich Christmas",
-      meta: "Thu & Fri 6pm, Sat & Sun 2pm · until 20 Dec · £12 adults, £9 children",
+      meta: "Thu & Fri 6pm, Sat 2pm · until 19 Dec · £12 adults, £9 children",
       hook: "Crackers, mince pies, a royal Christmas and the year it was cancelled, as told on our Christmas walking tour.",
       perfectFor: "a Christmas day out in Norwich",
       sub: "Crackers, mince pies, a royal Christmas and the year it was cancelled.",

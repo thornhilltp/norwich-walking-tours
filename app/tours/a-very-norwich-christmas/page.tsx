@@ -21,7 +21,7 @@ import {
 import { googleReviewStats } from "@/lib/testimonials";
 import { guides } from "@/lib/guides";
 import { getTourWalks } from "@/lib/nextWalks";
-import { londonToday } from "@/lib/tourRun";
+import { describeDates, describeRun, londonToday, type RunWalk } from "@/lib/tourRun";
 
 // A Very Norwich Christmas (Tom 2026-11-19). The first PAID walk: £12 adults,
 // £9 children, paid when you book through the booking app (Square checkout).
@@ -44,10 +44,12 @@ const URL = `${BASE}/tours/${SLUG}`;
 const HERO = "/images/tour/cathedral-west-front-wide.jpg";
 const MAP = "https://www.google.com/maps/search/?api=1&query=Chantry+Place+Norwich+NR2+1SH";
 
-// The published run (Tom 2026-11-19): 26 Nov to 20 Dec 2026, Thu and Fri
-// at 6pm, Sat and Sun at 2pm, about 90 minutes.
+// The run started 26 Nov 2026 (Tom 2026-11-19). Its dates now come live from
+// the booking app (Tom 2026-12-04): the page had promised "Thu & Fri 6pm,
+// Sat & Sun 2pm until 20 Dec" while the app held no Sundays and nothing
+// after 19 Dec. The hero pill, When fact, first FAQ, search description and
+// Google events all follow the walks still to come.
 const FIRST = "2026-11-26";
-const LAST = "2026-12-20";
 const DURATION_MIN = 90;
 const PRICE = { adult: "12", child: "9" };
 
@@ -66,29 +68,41 @@ const xmasStyle = { fontFamily: `${xmas.style.fontFamily}, var(--font-caveat), c
 const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 
 const TITLE = "Christmas Walking Tour Norwich | A Very Norwich Christmas";
-const DESCRIPTION =
-  "A 90-minute Christmas walking tour of Norwich, from Chantry Place to the Cathedral. Crackers, mince pies, a royal Christmas and the year it was cancelled. 26 Nov to 20 Dec, £12 adults, £9 children.";
+// The walks in the booking app on 2026-12-04, used only when it can't be read.
+const PUBLISHED: RunWalk[] = [
+  { date: "2026-12-05", time: "14:00", spotsLeft: 1 },
+  { date: "2026-12-10", time: "18:00", spotsLeft: 1 },
+  { date: "2026-12-11", time: "18:00", spotsLeft: 1 },
+  { date: "2026-12-12", time: "14:00", spotsLeft: 1 },
+  { date: "2026-12-17", time: "18:00", spotsLeft: 1 },
+  { date: "2026-12-19", time: "14:00", spotsLeft: 1 },
+];
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, images: [{ url: HERO }] },
-};
+async function getRun() {
+  const run = await getTourWalks(BOOKING_TOUR);
+  const walks = run.known ? run.walks : PUBLISHED.filter((w) => w.date >= londonToday());
+  const info = describeRun(walks);
+  const dates = describeDates(walks);
+  return {
+    known: run.known,
+    walks,
+    empty: info.empty,
+    until: info.untilShort,
+    // Facts card: "Sat 5, Thu 10 and Fri 11 Dec. Thu & Fri 6pm, Sat 2pm (90 min)"
+    when: info.empty ? "New dates coming soon" : `${dates.dateList}. ${dates.slots} (90 min)`,
+    whenLong: dates.long,
+    description: `A 90-minute Christmas walking tour of Norwich, from Chantry Place to the Cathedral. Crackers, mince pies, a royal Christmas and the year it was cancelled. ${info.empty ? "" : `Until ${info.untilShort}, `}£12 adults, £9 children.`,
+  };
+}
 
-// Thu/Fri 6pm, Sat/Sun 2pm, every date in the run still to come.
-function scheduledWalks(): { date: string; time: string; spotsLeft: number }[] {
-  const out: { date: string; time: string; spotsLeft: number }[] = [];
-  const today = londonToday();
-  for (let t = Date.parse(FIRST + "T12:00:00Z"); t <= Date.parse(LAST + "T12:00:00Z"); t += 86400000) {
-    const d = new Date(t);
-    const ymd = d.toISOString().slice(0, 10);
-    const dow = d.getUTCDay();
-    if (ymd < today) continue;
-    if (dow === 4 || dow === 5) out.push({ date: ymd, time: "18:00", spotsLeft: 1 });
-    if (dow === 6 || dow === 0) out.push({ date: ymd, time: "14:00", spotsLeft: 1 });
-  }
-  return out;
+export async function generateMetadata(): Promise<Metadata> {
+  const { description } = await getRun();
+  return {
+    title: { absolute: TITLE },
+    description,
+    alternates: { canonical: URL },
+    openGraph: { title: TITLE, description, url: URL, images: [{ url: HERO }] },
+  };
 }
 
 const place = {
@@ -131,12 +145,12 @@ const stories = [
 ];
 
 // Undecided items stay as [placeholders] and are filtered out by ready().
-const faqs = [
+const faqs = (whenLong: string) => [
   // Eight, like Dark History (Tom 2026-11-21). The two [TBC] ones stay
   // hidden until decided.
   {
     q: "When and where is it?",
-    a: "Thursdays and Fridays at 6pm, Saturdays and Sundays at 2pm, from 26 November to 20 December 2026. We meet in Chantry Place square, Norwich NR2 1SH, and finish about 90 minutes later at Norwich Cathedral. Pick a date in the booking calendar.",
+    a: `${whenLong ? `The walks still to come: ${whenLong}.` : "New dates coming soon."} We meet in Chantry Place square, Norwich NR2 1SH, and finish about 90 minutes later at Norwich Cathedral. Pick a date in the booking calendar.`,
   },
   {
     q: "How much is it?",
@@ -226,8 +240,10 @@ function Wiggle({ color = RED }: { color?: string }) {
 }
 
 export default async function ChristmasTourPage() {
-  const run = await getTourWalks(BOOKING_TOUR);
-  const walks = run.known ? run.walks : scheduledWalks();
+  const run = await getRun();
+  const { walks } = run;
+  const DESCRIPTION = run.description;
+  const lastWalk = walks[walks.length - 1];
 
   return (
     <main className="bg-brand-bg" data-xmas-tour="">
@@ -290,12 +306,9 @@ export default async function ChristmasTourPage() {
             subjectOf: {
               "@type": "Event",
               name: "A Very Norwich Christmas",
-              startDate: `${FIRST}T14:00:00+00:00`,
-              endDate: `${LAST}T15:30:00+00:00`,
-              eventSchedule: [
-                { "@type": "Schedule", byDay: ["https://schema.org/Thursday", "https://schema.org/Friday"], startTime: "18:00", duration: "PT1H30M", startDate: FIRST, endDate: LAST, scheduleTimezone: "Europe/London" },
-                { "@type": "Schedule", byDay: ["https://schema.org/Saturday", "https://schema.org/Sunday"], startTime: "14:00", duration: "PT1H30M", startDate: FIRST, endDate: LAST, scheduleTimezone: "Europe/London" },
-              ],
+              // The run as a whole; each walk is its own Event below.
+              startDate: `${FIRST}T18:00:00+00:00`,
+              ...(lastWalk ? { endDate: lastWalk.date } : {}),
               location: place,
             },
             itinerary: {
@@ -359,7 +372,7 @@ export default async function ChristmasTourPage() {
         <div className="relative brand-container pt-32 pb-24 lg:pt-36 lg:pb-28 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
           <div className="text-center lg:text-left min-w-0">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full text-white text-[19px]" style={{ ...xmasStyle, backgroundColor: RED }}>
-              New for Christmas: 26 Nov to 20 Dec
+              {run.empty ? "New for Christmas" : `New for Christmas: until ${run.until}`}
             </span>
 
             <h1 className="mt-4 leading-[0.95]" style={{ textShadow: "0 2px 10px rgba(0,0,0,0.55)" }}>
@@ -450,7 +463,7 @@ export default async function ChristmasTourPage() {
           <dl className="bg-white rounded-2xl shadow-[0_10px_40px_-12px_rgba(26,26,26,0.25)] border border-brand-text/[0.05] px-6 py-6 md:px-10 md:py-7 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5">
             {[
               // Three facts, like the free tour's card (Tom 2026-11-19).
-              { label: "When", value: "26 Nov to 20 Dec. Thu & Fri 6pm, Sat & Sun 2pm (90 min)" },
+              { label: "When", value: run.when },
               { label: "Route", value: "Chantry Place to Norwich Cathedral", href: MAP },
               { label: "Price", value: "£12 adults, £9 children, paid when you book" },
             ].map((row) => (
@@ -601,7 +614,7 @@ export default async function ChristmasTourPage() {
       )}
 
       <FAQ
-        items={faqs.filter((f) => ready(f.q) && ready(f.a))}
+        items={faqs(run.whenLong).filter((f) => ready(f.q) && ready(f.a))}
         customHeading={
           <h2 className="leading-[1.0]">
             <span className="inline text-[clamp(40px,4.8vw,58px)] leading-[0.95]" style={{ ...xmasStyle, color: RED }}>
