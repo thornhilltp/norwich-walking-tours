@@ -16,8 +16,8 @@ const img = p => "file:///" + path.join(pub, p).split(path.sep).join("/");
 const stk = JSON.parse(fs.readFileSync(path.join(outDir, "stickers.json"), "utf8"));
 const RED = "#B92B2B", GREEN = "#1E5B3A", GOLD = "#FFE7A8", CREAM = "#FFF8F0", INK = "#1A1A1A";
 
-// Christmas walks in the booking app on 2026-12-04 (all well under 30 booked).
-const WALKS = ["Sat 5 Dec, 2pm", "Thu 10 Dec, 6pm", "Fri 11 Dec, 6pm", "Sat 12 Dec, 2pm", "Thu 17 Dec, 6pm", "Sat 19 Dec, 2pm"];
+// Christmas walks in the booking app on 2026-12-11 (most booked: 8 of 30).
+const WALKS = ["Fri 11 Dec, 6pm", "Sat 12 Dec, 2pm", "Thu 17 Dec, 6pm", "Sat 19 Dec, 2pm"];
 
 const head = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=block">
