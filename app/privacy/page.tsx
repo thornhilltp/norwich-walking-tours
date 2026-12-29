@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <div className="brand-container max-w-2xl mx-auto">
           <h1 className="font-caveat text-4xl md:text-5xl font-bold mb-2">Privacy Policy</h1>
           <p className="font-lora text-sm text-muted-foreground mb-10">
-            Last updated: October 2026
+            Last updated: December 2026
           </p>
 
           <Section title="Who we are">
@@ -84,6 +84,12 @@ export default function PrivacyPage() {
               your vote, and it is never shared with the businesses on the ballot.
             </p>
             <p>
+              <strong>Our Norwich newsletter:</strong> When you join at{" "}
+              <a href="/our-norwich" className="text-brand-accent hover:underline">/our-norwich</a> we
+              collect your email address, the date you joined, and which link brought you there if it
+              says (e.g. Instagram).
+            </p>
+            <p>
               <strong>Analytics:</strong> With your consent, we use Google Analytics 4 to understand
               how visitors use the site. This collects anonymised data such as pages visited, time
               on site, and device type. IP addresses are anonymised. No personally identifiable
@@ -128,6 +134,13 @@ export default function PrivacyPage() {
               can unsubscribe at any time using the link in any email we send.
             </p>
             <p>
+              <strong>Our Norwich newsletter</strong> emails are only sent if you join at{" "}
+              <a href="/our-norwich" className="text-brand-accent hover:underline">/our-norwich</a> by
+              pressing &quot;Go on then&quot;. It is a separate list from new tour updates, so joining
+              one does not add you to the other. You can unsubscribe at any time using the link in any
+              issue.
+            </p>
+            <p>
               <strong>Analytics data</strong> is used to improve the website experience. It is
               never sold or shared with third parties for advertising purposes.
             </p>
@@ -153,6 +166,10 @@ export default function PrivacyPage() {
               <strong>Best in Norwich votes and nominations</strong> are stored in Supabase (AWS EU
               region) and kept while that year&apos;s awards are running. They are deleted within 12
               months of the winners being announced, or sooner on request.
+            </p>
+            <p>
+              <strong>Our Norwich newsletter</strong> sign-ups are stored in Supabase (AWS EU region)
+              and kept until you unsubscribe or ask us to delete them.
             </p>
             <p>
               <strong>Google Analytics data</strong> is retained for 14 months in accordance with

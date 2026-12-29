@@ -18,6 +18,7 @@ function isRateLimited(ip: string): boolean {
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
+const NEWSLETTER_LIST = "our-norwich";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function sanitizeText(value: unknown, maxLength: number): string | null {
@@ -82,7 +83,12 @@ export async function POST(request: NextRequest) {
       rawInterest && /^[a-z0-9-]+$/.test(rawInterest) ? rawInterest : null;
 
     // Where the signup came from. Whitelisted; anything else falls back.
-    const source = body.source === "updates" ? "updates" : "homepage";
+    const source =
+      body.list === NEWSLETTER_LIST
+        ? "our-norwich"
+        : body.source === "updates"
+          ? "updates"
+          : "homepage";
 
     const timestamp = new Date().toISOString();
 
@@ -93,7 +99,33 @@ export async function POST(request: NextRequest) {
     const supabase = getSupabaseClient();
     let alreadySubscribed = false;
 
-    if (supabase) {
+    // The Our Norwich newsletter is its own list, kept as a tag in
+    // subscriber_interests. Newsletter readers are not added to `subscribers`
+    // (the "new tours first" list): they only agreed to the newsletter. The tag
+    // is the only record of the signup, so any failure here must reach the
+    // reader instead of being logged and swallowed.
+    const newsletter = body.list === NEWSLETTER_LIST;
+
+    if (newsletter) {
+      const rawUtm = sanitizeText(body.utm_source, 32)?.toLowerCase();
+      const utm = rawUtm && /^[a-z0-9_-]+$/.test(rawUtm) ? rawUtm : null;
+      const { error } = supabase
+        ? await supabase.from("subscriber_interests").insert({
+            email: email.toLowerCase(),
+            tour_slug: NEWSLETTER_LIST,
+            source: utm ? `our-norwich-page:${utm}` : "our-norwich-page",
+          })
+        : { error: { code: "no-env", message: "Supabase env vars not set" } };
+      if (error?.code === "23505") {
+        alreadySubscribed = true;
+      } else if (error) {
+        console.error("[Subscribe] newsletter insert failed:", error);
+        return NextResponse.json(
+          { error: "Something went wrong. Please try again." },
+          { status: 500 }
+        );
+      }
+    } else if (supabase) {
       const { error } = await supabase
         .from("subscribers")
         .insert({ email, source });
@@ -141,7 +173,9 @@ export async function POST(request: NextRequest) {
           const info = await transporter.sendMail({
             from: `"Norwich Free Tour" <${process.env.ZOHO_EMAIL}>`,
             to: "hello@norwichfreewalkingtours.co.uk",
-            subject: tourInterest
+            subject: newsletter
+              ? `New Our Norwich reader: ${email}`
+              : tourInterest
               ? `New waiting-list signup (${tourInterest}): ${email}`
               : `New subscriber: ${email}`,
             text: `New email subscription\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${timestamp}\nIP: ${ip}`,

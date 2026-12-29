@@ -34,6 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${base}/our-norwich`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${base}/updates`,
       changeFrequency: "yearly",
       priority: 0.3,
