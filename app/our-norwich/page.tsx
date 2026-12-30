@@ -20,8 +20,18 @@ export const metadata: Metadata = {
 const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 
 // One screen on purpose: name, why it exists, email box (Tom 2026-12-30). The
-// reason: the guides already share this stuff with each other. The photo is our
-// own, from the tour, and is not tied to one issue's story.
+// reason: the guides already share this stuff with each other. The pictures
+// are the four guides, because their personalities are the point.
+//
+// Captions come from the blurbs in lib/guides.ts. Each guide has to agree to
+// theirs before this goes live.
+const GUIDES = [
+  { name: "Tom", line: "came for a degree, never left", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-2" },
+  { name: "Holly", line: "in charge of dark stories", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
+  { name: "Clara", line: "if it's before 1700, ask", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "rotate-1" },
+  { name: "Joolz", line: "every so often, a Viking", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "-rotate-1" },
+];
+
 export default function OurNorwichPage() {
   return (
     <>
@@ -48,15 +58,26 @@ export default function OurNorwichPage() {
                 Let me read one first
               </Link>
             </div>
-            <Image
-              src="/images/our-norwich/dog-cathedral.jpg"
-              alt="Murphy, a curly black dog in a green Walk with a Local T-shirt, looking through the Erpingham Gate at Norwich Cathedral. A handwritten label says: Murphy, head of research."
-              width={1205}
-              height={1440}
-              priority
-              className="w-full aspect-square object-cover object-bottom md:aspect-auto rounded-2xl shadow-sm md:h-auto md:max-h-[34rem] md:w-auto md:mx-auto"
-              sizes="(max-width: 640px) 100vw, 456px"
-            />
+            <ul className="grid grid-cols-2 gap-4 md:gap-6 list-none p-0 m-0 max-w-md mx-auto w-full">
+              {GUIDES.map((g) => (
+                <li key={g.name} className={`bg-white p-2 pb-3 shadow-md ${g.tilt}`}>
+                  <div className="relative aspect-square overflow-hidden">
+                    <Image
+                      src={g.img}
+                      alt={`${g.name}, one of the guides`}
+                      fill
+                      priority
+                      className={`object-cover object-top ${g.crop}`}
+                      sizes="(max-width: 640px) 60vw, 360px"
+                    />
+                  </div>
+                  <p className="mt-2 mb-0 text-center font-caveat leading-tight text-brand-text">
+                    <span className="block font-bold text-2xl text-brand-accent-text">{g.name}</span>
+                    <span className="block text-lg text-balance">{g.line}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>
