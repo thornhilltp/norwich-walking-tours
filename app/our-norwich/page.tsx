@@ -28,7 +28,7 @@ const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 // never clipped taglines. These are drafts in their names: each guide has to
 // agree to, or rewrite, theirs before this goes live.
 const GUIDES = [
-  { name: "Tom", hello: "Hi, I'm", line: ". I'll be sending you the stories you get told in the pub, like the one about the cow who got stuck at the top of Cow Tower.", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-3" },
+  { name: "Tom", hello: "Hi, I'm", line: ". I love the weird, nerdy stories, and if you stand still long enough I'll tell you how important this city used to be.", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-3" },
   { name: "Holly", hello: "I'm", line: ". You'll get the dark ones and the funny ones from me, and I'll own up when there isn't a shred of evidence for any of it.", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
   { name: "Clara", hello: "I'm", line: ". I do the medieval gossip, which is mostly people behaving terribly, and I'll be ruining a few of your favourite myths while I'm there.", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "-rotate-2" },
   { name: "Joolz", hello: "I'm", line: ", and I'm proper Norfolk. I'm bringing the ghosts, so maybe don't read mine just before bed.", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "rotate-3" },
