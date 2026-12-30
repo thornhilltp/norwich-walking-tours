@@ -26,8 +26,8 @@ export default function OurNorwichPage() {
   return (
     <>
       <main className="bg-brand-bg pt-24">
-        <section className="brand-container pt-8 pb-12 md:py-14">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 lg:items-center max-w-xl lg:max-w-5xl mx-auto">
+        <section className="brand-container pt-5 pb-10 md:py-14">
+          <div className="grid gap-5 md:gap-8 lg:grid-cols-2 lg:gap-14 lg:items-center max-w-xl lg:max-w-5xl mx-auto">
             <div className="text-center">
               <h1 className="font-caveat font-bold leading-none text-7xl md:text-8xl text-brand-accent-text">
                 Our Norwich
@@ -50,11 +50,11 @@ export default function OurNorwichPage() {
             </div>
             <Image
               src="/images/our-norwich/dog-cathedral.jpg"
-              alt="A curly black dog in a green Walk with a Local T-shirt, looking through the Erpingham Gate at Norwich Cathedral. A handwritten label says: our head of research."
+              alt="Murphy, a curly black dog in a green Walk with a Local T-shirt, looking through the Erpingham Gate at Norwich Cathedral. A handwritten label says: Murphy, head of research."
               width={1205}
               height={1440}
               priority
-              className="w-full h-auto rounded-2xl shadow-sm md:max-h-[34rem] md:w-auto md:mx-auto"
+              className="w-full aspect-square object-cover object-bottom md:aspect-auto rounded-2xl shadow-sm md:h-auto md:max-h-[34rem] md:w-auto md:mx-auto"
               sizes="(max-width: 640px) 100vw, 456px"
             />
           </div>
