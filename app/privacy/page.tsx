@@ -136,7 +136,7 @@ export default function PrivacyPage() {
             <p>
               <strong>Our Norwich newsletter</strong> emails are only sent if you join at{" "}
               <a href="/our-norwich" className="text-brand-accent hover:underline">/our-norwich</a> by
-              pressing &quot;Add me&quot;. It is a separate list from new tour updates, so joining
+              pressing &quot;Subscribe for free&quot;. It is a separate list from new tour updates, so joining
               one does not add you to the other. You can unsubscribe at any time using the link in any
               issue.
             </p>
