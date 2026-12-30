@@ -43,7 +43,7 @@ export default function OurNorwichPage() {
               things we love about our fine city. Seemed rude not to share.
             </p>
             <p className="text-balance mt-3 mb-6 text-base md:text-lg text-muted-foreground" style={lora}>
-              So join the group chat. It&apos;s a free email, every other Thursday.
+              Join the group chat. It&apos;s a free email, every other Thursday.
             </p>
             <NewsletterForm id="our-norwich-email" />
           </div>
