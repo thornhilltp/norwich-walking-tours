@@ -152,7 +152,9 @@ Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core book
 - `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
 - The sticky booking bar is hidden here: the email box is the one action.
 - One screen only: name, why it exists (the guides share this stuff with each other anyway, Tom 2026-12-30), email box. Tom cut a longer version for having too much writing. The pictures are the four guides as small polaroids, each saying in the first person what you'll get from them in the newsletter (not their background), because the newsletter is about their personalities (Tom 2026-12-30). Tried and dropped: a generic city view, one issue's story photo, a dog with a label. Copy here uses the newsletter voice: joined-up, chatty sentences with the joke inside. No clipped taglines (like "came for a degree, never left"). The lines are drafts in the guides' names, based on `lib/guides.ts`; each guide agrees to or rewrites theirs before it goes live.
-- No single story on this page or in the welcome email: each issue is only one example of what people get (Tom 2026-12-30). Once a few issues have gone out, add a list of past ones people can read before signing up. Don't put up an archive with one thing in it.
+- No single story on this page or in the welcome email: each issue is only one example of what people get (Tom 2026-12-30). Once about three issues have gone out, list past ones under the guides.
+- Each issue gets its own page (`/our-norwich/cow-tower` is the first), a copy of the email minus the bits that only work by email. You read the start, then `KeepReading.tsx` asks you to subscribe, as on Secret Norwich; signing up opens the rest there and then, "Not now" goes to the sign-up page. On the live site an issue's page is a 404 until its send date.
+- Section headings in issues are the size of the body text, bold and green. Title about 30px.
 - Sending, the welcome email and unsubscribe links are not built here.
 
 ### `/contact` — Contact
