@@ -23,13 +23,14 @@ const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 // reason: the guides already share this stuff with each other. The pictures
 // are the four guides, because their personalities are the point.
 //
-// Captions come from the blurbs in lib/guides.ts. Each guide has to agree to
-// theirs before this goes live.
+// The lines follow the newsletter's own voice: whole chatty sentences with the
+// joke inside, never clipped taglines. Facts come from lib/guides.ts. Each guide
+// has to agree to theirs before this goes live.
 const GUIDES = [
-  { name: "Tom", line: "came for a degree, never left", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-2" },
-  { name: "Holly", line: "in charge of dark stories", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
-  { name: "Clara", line: "if it's before 1700, ask", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "rotate-1" },
-  { name: "Joolz", line: "every so often, a Viking", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "-rotate-1" },
+  { name: "Tom", line: "came here for a history degree and we've not been able to get rid of him since.", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-3" },
+  { name: "Holly", line: "knows all the dark stories, so don't ask for one unless you've got nowhere to be.", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
+  { name: "Clara", line: "is doing an actual PhD, so the rest of us have to watch what we say about anything before 1700.", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "-rotate-2" },
+  { name: "Joolz", line: "investigates ghosts and is sometimes a Viking, and we've all just sort of accepted it.", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "rotate-3" },
 ];
 
 export default function OurNorwichPage() {
@@ -43,8 +44,9 @@ export default function OurNorwichPage() {
                 Our Norwich
               </h1>
               <p className="text-balance mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
-                We&apos;re tour guides. We&apos;re always telling each other our favourite stories, tips and
-                odd finds about our fine city. Now we&apos;re sharing them with you.
+                We&apos;re tour guides, so we spend an unreasonable amount of time telling each other stories,
+                tips and odd things we&apos;ve found out about Norwich. It felt a bit mean keeping them to
+                ourselves, so now you&apos;re getting them too.
               </p>
               <p className="text-balance mt-3 mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
                 A free email, twice a month.
@@ -58,22 +60,23 @@ export default function OurNorwichPage() {
                 Let me read one first
               </Link>
             </div>
-            <ul className="grid grid-cols-2 gap-4 md:gap-6 list-none p-0 m-0 max-w-md mx-auto w-full">
+            <ul className="space-y-5 md:space-y-6 list-none p-0 m-0 mt-2 max-w-md mx-auto w-full">
               {GUIDES.map((g) => (
-                <li key={g.name} className={`bg-white p-2 pb-3 shadow-md ${g.tilt}`}>
-                  <div className="relative aspect-square overflow-hidden">
-                    <Image
-                      src={g.img}
-                      alt={`${g.name}, one of the guides`}
-                      fill
-                      priority
-                      className={`object-cover object-top ${g.crop}`}
-                      sizes="(max-width: 640px) 60vw, 360px"
-                    />
+                <li key={g.name} className="flex items-center gap-5">
+                  <div className={`shrink-0 bg-white p-1.5 pb-4 shadow-md ${g.tilt}`}>
+                    <div className="relative size-24 md:size-28 overflow-hidden">
+                      <Image
+                        src={g.img}
+                        alt=""
+                        fill
+                        priority
+                        className={`object-cover object-top ${g.crop}`}
+                        sizes="200px"
+                      />
+                    </div>
                   </div>
-                  <p className="mt-2 mb-0 text-center font-caveat leading-tight text-brand-text">
-                    <span className="block font-bold text-2xl text-brand-accent-text">{g.name}</span>
-                    <span className="block text-lg text-balance">{g.line}</span>
+                  <p className="m-0 text-pretty text-base md:text-lg leading-snug text-brand-text" style={lora}>
+                    <strong className="text-brand-accent-text">{g.name}</strong> {g.line}
                   </p>
                 </li>
               ))}
