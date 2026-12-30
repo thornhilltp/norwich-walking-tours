@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A newsletter about our fine city";
 const DESCRIPTION =
-  "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email, every other Thursday.";
+  "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email once a month. More if we feel like it.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function OurNorwichPage() {
   return (
     <>
       <main className="bg-brand-bg pt-24">
-        <section className="brand-container pt-8 pb-16 md:pt-20 md:pb-28">
+        <section className="brand-container pt-6 pb-4 md:pt-14 md:pb-6">
           <div className="max-w-xl mx-auto text-center">
             <Image
               src="/images/our-norwich/pin.png"
@@ -43,11 +43,16 @@ export default function OurNorwichPage() {
               odd finds about our fine city. Now we&apos;re sharing them with you.
             </p>
             <p className="text-balance mt-3 mb-6 text-base md:text-lg text-muted-foreground" style={lora}>
-              A free email, every other Thursday.
+              A free email once a month. More if we feel like it.
             </p>
             <NewsletterForm id="our-norwich-email" />
           </div>
         </section>
+        {/* Hand-drawn skyline, the whole city rather than one story. Repeats on very wide screens. */}
+        <div
+          aria-hidden="true"
+          className="h-[195px] md:h-[300px] bg-[url(/images/our-norwich/skyline.svg)] bg-[length:auto_100%] bg-bottom bg-repeat-x"
+        />
       </main>
       <Footer />
     </>

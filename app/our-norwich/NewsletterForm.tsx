@@ -70,7 +70,7 @@ export function NewsletterForm({ id }: { id: string }) {
             ? "You're already in. Keen, though. We like that."
             : new Date() < FIRST_ISSUE
               ? "You're in. The first one lands on Thursday 14 January."
-              : "You're in. The next one lands on a Thursday."}
+              : "You're in. Keep an eye out for the next one."}
         </span>
       </div>
     );
