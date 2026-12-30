@@ -152,7 +152,7 @@ Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core book
 - `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
 - The sticky booking bar is hidden here: the email box is the one action.
 - One screen only: name, why it exists (the guides share this stuff with each other anyway, Tom 2026-12-30), email box. Tom cut a longer version for having too much writing. The pictures are the four guides as small polaroids, each saying in the first person what you'll get from them in the newsletter (not their background), because the newsletter is about their personalities (Tom 2026-12-30). Tried and dropped: a generic city view, one issue's story photo, a dog with a label. Copy here uses the newsletter voice: joined-up, chatty sentences with the joke inside. No clipped taglines (like "came for a degree, never left"). The lines are drafts in the guides' names, based on `lib/guides.ts`; each guide agrees to or rewrites theirs before it goes live.
-- "Let me read one first" goes to `/our-norwich/cow-tower`: the opening of issue 1, then "Subscribe to keep reading" (Tom liked Secret Norwich doing this). Noindex until the issue is out on 14 January 2027. After that put the whole story there, change the line above the box, and start a list of past issues.
+- No single story on this page or in the welcome email: each issue is only one example of what people get (Tom 2026-12-30). Once a few issues have gone out, add a list of past ones people can read before signing up. Don't put up an archive with one thing in it.
 - Sending, the welcome email and unsubscribe links are not built here.
 
 ### `/contact` — Contact

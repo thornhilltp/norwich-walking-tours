@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -53,13 +52,6 @@ export default function OurNorwichPage() {
                 A free email, twice a month.
               </p>
               <NewsletterForm id="our-norwich-email" />
-              <Link
-                href="/our-norwich/cow-tower"
-                className="mt-2 inline-flex items-center min-h-11 px-3 text-base underline underline-offset-4 text-brand-accent-text hover:text-brand-accent"
-                style={lora}
-              >
-                Let me read one first
-              </Link>
             </div>
             <ul className="space-y-5 md:space-y-6 list-none p-0 m-0 mt-2 max-w-md mx-auto w-full">
               {GUIDES.map((g) => (
