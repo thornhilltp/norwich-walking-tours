@@ -110,7 +110,7 @@ export function NewsletterForm({ id }: { id: string }) {
           disabled={status === "submitting"}
           className="btn-cta inline-flex items-center justify-center min-h-12 px-7 whitespace-nowrap bg-brand-accent text-white rounded-xl hover:bg-brand-accent/90 transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {status === "submitting" ? "Sending…" : "Go on then"}
+          {status === "submitting" ? "Sending…" : "Add me"}
         </button>
       </div>
       {status === "error" && (

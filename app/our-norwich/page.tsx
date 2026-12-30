@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A newsletter about our fine city";
 const DESCRIPTION =
-  "The things we've found and the things we love about our fine city. A free email from Norwich Free Walking Tours, every other Thursday.";
+  "The odd things we've found and the things we love about our fine city, from the guides at Norwich Free Walking Tours. A free email, every other Thursday.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,8 +18,9 @@ export const metadata: Metadata = {
 
 const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 
-// One screen on purpose: name, one line, email box (Tom 2026-12-30). No story
-// photo either: a picture of one issue sells that issue, not the newsletter.
+// One screen on purpose: name, why it exists, email box (Tom 2026-12-30). The
+// reason is the guides' group chat: we already send each other this stuff. No
+// story photo: a picture of one issue sells that issue, not the newsletter.
 export default function OurNorwichPage() {
   return (
     <>
@@ -38,10 +39,11 @@ export default function OurNorwichPage() {
               Our Norwich
             </h1>
             <p className="text-balance mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
-              The things we&apos;ve found and the things we love about our fine city.
+              We&apos;re tour guides. We&apos;re always sending each other odd things we&apos;ve found and
+              things we love about our fine city. Seemed rude not to share.
             </p>
-            <p className="mt-3 mb-6 text-base md:text-lg text-muted-foreground" style={lora}>
-              A free email, every other Thursday.
+            <p className="text-balance mt-3 mb-6 text-base md:text-lg text-muted-foreground" style={lora}>
+              So join the group chat. It&apos;s a free email, every other Thursday.
             </p>
             <NewsletterForm id="our-norwich-email" />
           </div>
