@@ -118,13 +118,11 @@ export function NewsletterForm({ id }: { id: string }) {
           {errorMessage}
         </p>
       )}
-      <p className="text-xs text-muted-foreground leading-relaxed m-0" style={lora}>
-        By joining you agree to get the Our Norwich newsletter from Norwich Free Walking Tours.
-        Unsubscribe any time, we won&apos;t cry in front of you. See our{" "}
+      <p className="text-xs text-muted-foreground leading-relaxed m-0 text-center md:text-left" style={lora}>
+        Free emails from Norwich Free Walking Tours. Leave any time.{" "}
         <a href="/privacy" className="underline hover:text-brand-accent">
-          Privacy Policy
+          Privacy
         </a>
-        .
       </p>
     </form>
   );

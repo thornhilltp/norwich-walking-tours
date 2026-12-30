@@ -152,7 +152,7 @@ Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core book
 - `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
 - The sticky booking bar is hidden here: the email box is the one action.
 - The Cow Tower photo is by Mary and Angus Hogg, CC BY-SA 2.0. Keep the credit under it.
-- The "slowed down for winter" section comes out when walks pick up.
+- One screen only: picture, name, one line, email box. Tom cut the longer version (winter note, guides, story teaser) on 2026-12-30 for having too much writing.
 - Sending, the welcome email and unsubscribe links are not built here.
 
 ### `/contact` — Contact
