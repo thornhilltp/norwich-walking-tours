@@ -118,8 +118,8 @@ export function NewsletterForm({ id }: { id: string }) {
           {errorMessage}
         </p>
       )}
-      <p className="text-xs text-muted-foreground leading-relaxed m-0 text-center md:text-left" style={lora}>
-        Free emails from Norwich Free Walking Tours. Leave any time.{" "}
+      <p className="text-xs text-muted-foreground leading-relaxed m-0 text-center" style={lora}>
+        From Norwich Free Walking Tours. Leave any time.{" "}
         <a href="/privacy" className="underline hover:text-brand-accent">
           Privacy
         </a>

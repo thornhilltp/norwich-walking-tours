@@ -147,12 +147,11 @@ Live About page since 2026-08-09 (`f65e054`), replacing the solo `/about`. Per-g
 Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core booking funnel.
 
 ### `/our-norwich` — newsletter sign-up
-"Our Norwich: the things we love and the things we found" (Tom 2026-12-29). A story-led email, separate from the "new tours first" list at `/updates`. Page: `app/our-norwich/page.tsx`, form: `NewsletterForm.tsx` beside it.
+"Our Norwich" (Tom 2026-12-29). A story-led email, separate from the "new tours first" list at `/updates`. Page: `app/our-norwich/page.tsx`, form: `NewsletterForm.tsx` beside it.
 - **Separate list, no overlap.** Signups go to `subscriber_interests` with `tour_slug = 'our-norwich'`, never to `subscribers`. Joining one list is not consent for the other.
 - `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
 - The sticky booking bar is hidden here: the email box is the one action.
-- The Cow Tower photo is by Mary and Angus Hogg, CC BY-SA 2.0. Keep the credit under it.
-- One screen only: picture, name, one line, email box. Tom cut the longer version (winter note, guides, story teaser) on 2026-12-30 for having too much writing.
+- One screen only: name, one line, email box. Tom cut the longer version (winter note, guides, story teaser) on 2026-12-30 for having too much writing, and the Cow Tower photo because it belongs to one story.
 - Sending, the welcome email and unsubscribe links are not built here.
 
 ### `/contact` — Contact
