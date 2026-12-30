@@ -16,7 +16,8 @@ const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 // changes by itself.
 const FIRST_ISSUE = new Date("2027-01-14T08:00:00Z");
 
-export function NewsletterForm({ id }: { id: string }) {
+// `from` names the page the box sits on, used when the link had no utm_source.
+export function NewsletterForm({ id, from }: { id: string; from?: string }) {
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -38,7 +39,7 @@ export function NewsletterForm({ id }: { id: string }) {
           consent: true,
           list: "our-norwich",
           // ?utm_source=instagram on the link tells us which posts bring people.
-          utm_source: new URLSearchParams(window.location.search).get("utm_source"),
+          utm_source: new URLSearchParams(window.location.search).get("utm_source") ?? from,
           _trap: trap,
         }),
       });

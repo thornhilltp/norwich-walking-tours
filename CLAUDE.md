@@ -151,7 +151,8 @@ Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core book
 - **Separate list, no overlap.** Signups go to `subscriber_interests` with `tour_slug = 'our-norwich'`, never to `subscribers`. Joining one list is not consent for the other.
 - `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
 - The sticky booking bar is hidden here: the email box is the one action.
-- One screen only: name, why it exists (the guides share this stuff with each other anyway, Tom 2026-12-30), email box. Tom cut the longer version (winter note, guides, story teaser) on 2026-12-30 for having too much writing, and the Cow Tower photo because it belongs to one story. The skyline drawing (`public/images/our-norwich/skyline.svg`) is the whole city, so it stays.
+- One screen only: name, why it exists (the guides share this stuff with each other anyway, Tom 2026-12-30), email box. Tom cut a longer version for having too much writing. The photo is our own (`dog-cathedral-close` with a handwritten label), not one issue's story and not a generic view.
+- "Let me read one first" goes to `/our-norwich/cow-tower`: the opening of issue 1, then "Subscribe to keep reading" (Tom liked Secret Norwich doing this). Noindex until the issue is out on 14 January 2027. After that put the whole story there, change the line above the box, and start a list of past issues.
 - Sending, the welcome email and unsubscribe links are not built here.
 
 ### `/contact` — Contact

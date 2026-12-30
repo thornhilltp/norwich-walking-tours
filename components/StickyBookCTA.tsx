@@ -60,7 +60,7 @@ export function StickyBookCTA() {
 
   // Don't render on the booking page, or on the newsletter sign-up, where the
   // email box is the one thing to do.
-  if (pathname === "/book" || pathname === "/our-norwich") return null;
+  if (pathname === "/book" || pathname?.startsWith("/our-norwich")) return null;
 
   const isTourPage = /^\/tours\/.+/.test(pathname ?? "");
   const href = isTourPage ? "#book" : "/book";
