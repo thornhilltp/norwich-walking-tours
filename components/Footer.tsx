@@ -69,7 +69,7 @@ const navLinks = [
     : []),
   { label: "Contact", href: "/contact" },
   { label: "FAQs", href: "/tours/free-walking-tour#faq" },
-  { label: "Our Norwich newsletter", href: "/our-norwich" },
+  { label: "Our Norwich, our free email", href: "/our-norwich" },
   { label: "New tour updates", href: "/updates" },
 ];
 

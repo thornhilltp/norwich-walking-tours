@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { NewsletterForm } from "./NewsletterForm";
 
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
-const TITLE = "Our Norwich | A newsletter about our fine city";
+const TITLE = "Our Norwich | A free email about our fine city";
 const DESCRIPTION =
   "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email, twice a month.";
 

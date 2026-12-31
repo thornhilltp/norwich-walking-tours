@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               your vote, and it is never shared with the businesses on the ballot.
             </p>
             <p>
-              <strong>Our Norwich newsletter:</strong> When you join at{" "}
+              <strong>Our Norwich, our free email:</strong> When you join at{" "}
               <a href="/our-norwich" className="text-brand-accent hover:underline">/our-norwich</a> we
               collect your email address, the date you joined, and which link brought you there if it
               says (e.g. Instagram).
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
               can unsubscribe at any time using the link in any email we send.
             </p>
             <p>
-              <strong>Our Norwich newsletter</strong> emails are only sent if you join at{" "}
+              <strong>Our Norwich</strong> emails are only sent if you join at{" "}
               <a href="/our-norwich" className="text-brand-accent hover:underline">/our-norwich</a> by
               pressing &quot;Subscribe for free&quot;. It is a separate list from new tour updates, so joining
               one does not add you to the other. You can unsubscribe at any time using the link in any
@@ -168,7 +168,7 @@ export default function PrivacyPage() {
               months of the winners being announced, or sooner on request.
             </p>
             <p>
-              <strong>Our Norwich newsletter</strong> sign-ups are stored in Supabase (AWS EU region)
+              <strong>Our Norwich</strong> sign-ups are stored in Supabase (AWS EU region)
               and kept until you unsubscribe or ask us to delete them.
             </p>
             <p>
