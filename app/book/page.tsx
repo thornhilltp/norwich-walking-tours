@@ -16,7 +16,7 @@ const MapPinIcon = () => (
 export const metadata: Metadata = {
   title: "Book | Norwich Free Walking Tours",
   description:
-    "Book your spot on the Norwich Free Walking Tours. Free to reserve. Most days from The Forum. Pay what it was worth at the end by card, Apple Pay, Google Pay or cash.",
+    "Book your spot on the Norwich Free Walking Tours. Free to reserve. Regular dates from The Forum. Pay what it was worth at the end by card, Apple Pay, Google Pay or cash.",
   alternates: {
     canonical: "https://www.norwichfreewalkingtours.co.uk/book",
   },
@@ -134,7 +134,7 @@ export default function BookPage() {
               </span>
               <span aria-hidden="true" className="text-white/40">&bull;</span>
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-4 w-4" aria-hidden="true" /> Most days
+                <CalendarDays className="h-4 w-4" aria-hidden="true" /> Selected days
               </span>
             </div>
 
@@ -294,7 +294,7 @@ export default function BookPage() {
               </p>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-lora), Georgia, serif" }}>
-              Most days from The Forum. Local guides. Group capped at 15. If the tour wasn&apos;t worth it, you don&apos;t pay. That&apos;s the deal.
+              Regular dates from The Forum. Local guides. Group capped at 15. If the tour wasn&apos;t worth it, you don&apos;t pay. That&apos;s the deal.
             </p>
           </div>
         </section>

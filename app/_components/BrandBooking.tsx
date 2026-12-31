@@ -13,6 +13,7 @@ import { X } from "lucide-react";
 import { BookingFrame } from "@/components/BookingFrame";
 import { Fog } from "@/app/tours/_components/Spooky";
 import { trackEvent } from "@/lib/tracking";
+import type { NextWalk } from "@/lib/walkDates";
 
 const lora: CSSProperties = { fontFamily: "var(--font-lora), Georgia, serif" };
 const caveat: CSSProperties = { fontFamily: "var(--font-caveat), cursive" };
@@ -47,7 +48,7 @@ export type TourCardData = {
   /** Card subheading: the tour's promise. */
   sub: string;
   /** Next bookable walk, live from the booking app. */
-  next?: { label: string; spotsLeft: number } | null;
+  next?: NextWalk | null;
   /** Who it suits, the card's subheading: "Perfect for …". */
   perfectFor?: string;
   /** Stop name on the route: "By day", "After dark", "Coming soon". */

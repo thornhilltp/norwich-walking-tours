@@ -8,6 +8,8 @@
 import Image from "next/image";
 import { TrackedBookLink } from "@/components/TrackedBookLink";
 import type { ReactNode } from "react";
+import { NextWalkLine } from "@/components/NextWalkLine";
+import type { NextWalk } from "@/lib/walkDates";
 import { GuideExpand } from "@/app/our-guides/_components/GuideExpand";
 import { GuideReviews } from "@/app/our-guides/_components/GuideReviews";
 import { guides } from "@/lib/guides";
@@ -36,12 +38,12 @@ function Heading({ a, b, center }: { a: string; b: string; center?: boolean }) {
 /* ── Info bar: same card as the Dark History page, tucked under the hero ── */
 
 const facts = [
-  { label: "When", value: "Most days, 10:30am (2 hours)" },
+  { label: "When", value: "Selected days, 10:30am (2 hours)" },
   { label: "Route", value: "The Forum to Norwich Market" },
   { label: "Price", value: "Free to book, pay what it was worth" },
 ];
 
-export function InfoBar() {
+export function InfoBar({ next }: { next?: NextWalk | null }) {
   return (
     <div className="relative z-10 -mt-10 md:-mt-12">
       <div className="brand-container">
@@ -53,6 +55,7 @@ export function InfoBar() {
               </dt>
               <dd className="text-[17px] md:text-[18px] font-bold m-0 leading-snug text-brand-text" style={lora}>
                 {f.value}
+                {f.label === "When" && <NextWalkLine next={next} />}
               </dd>
             </div>
           ))}

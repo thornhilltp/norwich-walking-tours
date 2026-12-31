@@ -100,7 +100,7 @@ export default function ContactPage() {
                     Outside The Forum<br />
                     Millennium Plain<br />
                     Norwich, NR2 1TF<br />
-                    Most days, typically 10:30am
+                    Selected days, typically 10:30am
                   </address>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function ContactPage() {
             Free to book. Pay what it was worth.
           </h2>
           <p className="font-lora text-base text-muted-foreground leading-relaxed mb-3">
-            We run the Norwich Free Walking Tour most days from The Forum, typically 10:30am. 2 hours, about 2.5 km, mostly flat, group capped at 15. Local guides who actually live here.
+            We run the Norwich Free Walking Tour on regular dates from The Forum, typically 10:30am. 2 hours, about 2.5 km, mostly flat, group capped at 15. Local guides who actually live here.
           </p>
           <p className="font-lora text-base text-muted-foreground leading-relaxed">
             At the end you tip what you think the tour was worth. Most guests tip £10 to £20 per person. If it wasn&apos;t worth it, you don&apos;t pay. That&apos;s the deal.

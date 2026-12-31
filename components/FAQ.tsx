@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "How is this different from other tours?",
-    a: "Most tours run a fixed script designed for coach parties. This one is built around the stories that locals take pride in: the medieval history, the independent spirit of the city, the things that make Norwich genuinely special. It runs most days, so it's easy to fit into your trip.",
+    a: "Most tours run a fixed script designed for coach parties. This one is built around the stories that locals take pride in: the medieval history, the independent spirit of the city, the things that make Norwich genuinely special. It runs on regular dates through the year, so check the calendar for one that fits your trip.",
   },
   {
     q: "Where exactly do we meet?",

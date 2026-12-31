@@ -195,7 +195,7 @@ export default function ExplorePage() {
             <TrackedBookLink location="explore" className="text-brand-accent hover:underline font-semibold">
               come on the tour
             </TrackedBookLink>
-            . Most days from The Forum, free to book.
+            . Regular dates from The Forum, free to book.
           </p>
         </section>
       </main>

@@ -36,7 +36,7 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "Norwich Free Walking Tours | Local-Led, Free to Book",
   description:
-    "Walking tours of Norwich, led by local guides. A mix of walks for visitors and locals, running most days. Book free, tip what it was worth.",
+    "Walking tours of Norwich, led by local guides. A mix of walks for visitors and locals, on regular dates through the year. Book free, tip what it was worth.",
   keywords: [
     "free walking tour Norwich",
     "Norwich walking tours",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Norwich Free Walking Tours",
     description:
-      "Helping locals and travellers love and discover Norwich. Most days. Book your spot free. Pay what it was worth at the end.",
+      "Helping locals and travellers love and discover Norwich. Regular dates through the year. Book your spot free. Pay what it was worth at the end.",
     url: "https://www.norwichfreewalkingtours.co.uk",
     siteName: "Norwich Free Walking Tours",
     locale: "en_GB",
@@ -126,7 +126,7 @@ const jsonLd = [
     "@type": "LocalBusiness",
     "@id": "https://www.norwichfreewalkingtours.co.uk/#localbusiness",
     name: "Norwich Free Walking Tours",
-    description: "Guided walking tours of Norwich, most days. Pay what you want. English language. Meets at The Forum, Millennium Plain.",
+    description: "Guided walking tours of Norwich, on regular dates through the year. Pay what you want. English language. Meets at The Forum, Millennium Plain.",
     url: "https://www.norwichfreewalkingtours.co.uk",
     image: "https://www.norwichfreewalkingtours.co.uk/og-image.jpg",
     priceRange: "£0–£20",

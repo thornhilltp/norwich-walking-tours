@@ -69,14 +69,14 @@ How the free tour is positioned. Apply to every page, ad and post about the free
 
 **Free tour page wording (approved, reuse it; this was the homepage until the brand homepage move)**
 - Pill: "The Norwich Free Walking Tour". H1: "England's best-kept *medieval city.*" Sub: "Two hours of our favourite Norwich history, stories and local tips, with a guide who lives here."
-- Facts card: When "Most days, 10:30am (2 hours)" · Route "The Forum to Norwich Market" · Price "Free to book, pay what it was worth".
+- Facts card: When "Selected days, 10:30am (2 hours)" with the live "Next walk" date under it · Route "The Forum to Norwich Market" · Price "Free to book, pay what it was worth".
 - Section heading: "What's on *the tour?*" Plain beats clever: Tom rejected "Norwich's best-kept secrets", "The city behind the postcard" and similar.
 
 **Words**
 - **"Our favourite", not "the best"** (guides differ, and it avoids superlative claims). Keep "best" only in idioms ("best-kept"), award names ("voted the best place to live in the UK"), search-query FAQ headings ("What's the best walking tour in Norwich?") and guest quotes.
 - **Use questions as hooks**, then one short line: "Why was Norwich England's second city? Where did all the wool money come from, and where did it go?" Tease, don't give the story away.
 - Never describe a guiding style ("with the funny bits left in"); every guide is different. Guide bios are third person ("Tom came for a history degree…").
-- Facts: **"most days", never "daily"** (the walk doesn't run every day); 10:30am; 2 hours; finish at Norwich Market. No stop counts. Don't promise a green t-shirt (not every guide wears one).
+- Facts: **"selected days" or "regular dates", never "most days", "daily" or a fixed weekday** (Tom 2026-12-31: the days change with the season, and other tours run on other days; the live "Next walk" date does the specific part); 10:30am; 2 hours; finish at Norwich Market. No stop counts. Don't promise a green t-shirt (not every guide wears one).
 - Every claim must be checkable. OK: Sunday Times Best Places to Live 2026 (Norwich #1). Not OK: "best place to visit in Europe" (no source found), "the only daily tour". Review numbers only from `lib/testimonials.ts`, never rounded up to 5.0.
 
 **Look**

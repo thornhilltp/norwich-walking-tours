@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { StoryLantern } from "@/app/tours/_components/Spooky";
 import { trackEvent } from "@/lib/tracking";
 import { MOTION_EVENT } from "./HeroVideo";
+import { useNextWalk } from "@/components/NextWalkLine";
 import { ScrollSticker } from "@/components/ScrollSticker";
 import { CupSticker, StickerLabel } from "@/components/Doodles";
 import { CathedralSticker, DragonSticker } from "@/components/MoreDoodles";
@@ -243,16 +244,17 @@ function heroName(c: TourCardData, eater: CSSProperties, onPhoto: boolean, size:
     obvious it's live). A pulsing "Next walk" dot only when there is real
     data; without it, the plain schedule line and no dot. */
 function HeroNext({ c, onDark, tiny }: { c: TourCardData; onDark: boolean; tiny?: boolean }) {
+  const next = useNextWalk(c.next);
   const muted = onDark ? "text-white/75" : "text-brand-text/70";
-  if (c.key === "private" || !c.next)
+  if (c.key === "private" || !next)
     return (
       <span className={`block ${tiny ? "mt-1 text-[13px]" : "mt-1.5 text-[13px]"} leading-snug ${muted}`} style={lora}>
-        {c.key === "private" ? "Any day you choose" : c.key === "dark" ? "Selected evenings, 6pm" : c.key === "xmas" ? "Thu to Sat, until 19 Dec" : "Most days, 10:30am"}
+        {c.key === "private" ? "Any day you choose" : c.key === "dark" ? "Selected evenings, 6pm" : c.key === "xmas" ? "Thu to Sat, until 19 Dec" : "Selected days, 10:30am"}
       </span>
     );
   // Christmas print is red: a white dot reads better than neon green.
   const dot = c.key === "xmas" ? "#FFFFFF" : onDark ? GLOW : GREEN;
-  const few = c.next.spotsLeft <= 6;
+  const few = next.spotsLeft <= 6;
   const pulse = (
     <span aria-hidden className="relative inline-flex h-2 w-2 shrink-0">
       <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70 motion-reduce:animate-none" style={{ backgroundColor: dot }} />
@@ -268,11 +270,11 @@ function HeroNext({ c, onDark, tiny }: { c: TourCardData; onDark: boolean; tiny?
           {/* Inline so the dot sits beside the first word when the date wraps. */}
           <span className="mr-1.5 inline-flex align-middle -mt-0.5">{pulse}</span>
           <span className="sr-only">Next walk: </span>
-          {c.next.label}
+          {next.label}
         </span>
         {few && (
           <span className={`block font-semibold leading-snug text-[13px] ${onDark ? "text-[#F4B860]" : "text-[#B4532A]"}`}>
-            {c.next.spotsLeft === 1 ? "1 spot left" : `${c.next.spotsLeft} spots left`}
+            {next.spotsLeft === 1 ? "1 spot left" : `${next.spotsLeft} spots left`}
           </span>
         )}
       </span>
@@ -284,11 +286,11 @@ function HeroNext({ c, onDark, tiny }: { c: TourCardData; onDark: boolean; tiny?
         Next walk
       </span>
       <span className={`mt-0.5 block font-bold leading-snug text-[15px] ${onDark ? "text-white" : "text-brand-text"}`}>
-        {c.next.label}
+        {next.label}
       </span>
       {few && (
         <span className={`block font-semibold leading-snug text-[13px] ${onDark ? "text-[#F4B860]" : "text-[#B4532A]"}`}>
-          {c.next.spotsLeft === 1 ? "1 spot left" : `${c.next.spotsLeft} spots left`}
+          {next.spotsLeft === 1 ? "1 spot left" : `${next.spotsLeft} spots left`}
         </span>
       )}
     </span>

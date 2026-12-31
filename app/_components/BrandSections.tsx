@@ -62,7 +62,7 @@ function tourCards(next: Walks): TourCardData[] {
       key: "free",
       vibe: "History & stories",
       name: "The Norwich Free Walking Tour",
-      meta: "Most days, 10:30am · 2 hours · Free to book",
+      meta: "Selected days, 10:30am · 2 hours · Free to book",
       // Approved homepage sub (CLAUDE.md messaging playbook).
       hook: "Two hours of our favourite Norwich history, stories and local tips.",
       perfectFor: "first-time visitors",
@@ -129,7 +129,7 @@ function tourCards(next: Walks): TourCardData[] {
 function bookingTabs(): BookingTab[] {
   const dark = bySlug("dark-history-of-norwich");
   const list: BookingTab[] = [
-    { key: "free", label: "Free Walking Tour", when: "Most days, 10:30am", details: FREE_TOUR_HREF },
+    { key: "free", label: "Free Walking Tour", when: "Selected days, 10:30am", details: FREE_TOUR_HREF },
     { key: "dark", label: "Dark History", when: "Evenings until 6 Nov", bookingTour: dark.details?.bookingTour, details: dark.ctaHref },
   ];
   return darkIsOn() ? list : list.filter((t) => t.key !== "dark");
@@ -359,8 +359,8 @@ export function brandFaqs(run?: DarkRun) {
   {
     q: "Which tour should I pick?",
     a: dark
-      ? `First time in Norwich? The Norwich Free Walking Tour: two hours of our favourite history and stories, the highlights and local tips, most days at 10:30am. Want the darker side? The Dark History of Norwich runs selected evenings at 6pm until ${darkUntil(run, true)}. Bringing a group? Ask us about a private tour.`
-      : "First time in Norwich? The Norwich Free Walking Tour: two hours of our favourite history and stories, the highlights and local tips, most days at 10:30am. Bringing a group? Ask us about a private tour.",
+      ? `First time in Norwich? The Norwich Free Walking Tour: two hours of our favourite history and stories, the highlights and local tips, on selected days at 10:30am. Want the darker side? The Dark History of Norwich runs selected evenings at 6pm until ${darkUntil(run, true)}. Bringing a group? Ask us about a private tour.`
+      : "First time in Norwich? The Norwich Free Walking Tour: two hours of our favourite history and stories, the highlights and local tips, on selected days at 10:30am. Bringing a group? Ask us about a private tour.",
   },
   {
     q: "Where do the tours meet?",

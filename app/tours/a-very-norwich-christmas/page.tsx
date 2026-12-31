@@ -158,7 +158,7 @@ const faqs = (whenLong: string) => [
   },
   {
     q: "Why do I pay for this one when your other walks are free to book?",
-    a: "This is a Christmas special with set dates, so it's ticketed. Our Norwich Free Walking Tour still runs most days: free to book, and you pay what it was worth at the end.",
+    a: "This is a Christmas special with set dates, so it's ticketed. Our Norwich Free Walking Tour still runs on regular dates: free to book, and you pay what it was worth at the end.",
   },
   {
     q: "Can I cancel or get a refund?",

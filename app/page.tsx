@@ -36,8 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "Norwich Free Walking Tours | Free Walking Tour, Dark History and Private Tours"
       : "Norwich Free Walking Tours | Free Walking Tour and Private Tours",
     description: dark
-      ? "The Norwich Free Walking Tour most days, the Dark History of Norwich by night, and private walks for your group. Led by locals. Free to book."
-      : "The Norwich Free Walking Tour most days, free to book, and private walks for your group. Led by locals.",
+      ? "The Norwich Free Walking Tour on regular dates, the Dark History of Norwich by night, and private walks for your group. Led by locals. Free to book."
+      : "The Norwich Free Walking Tour on regular dates through the year, free to book, and private walks for your group. Led by locals.",
     alternates: { canonical: BASE },
   };
 }

@@ -17,6 +17,7 @@
 // page system.
 
 import type { Metadata } from "next";
+import { getNextWalks } from "@/lib/nextWalks";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { BookingFrame } from "@/components/BookingFrame";
@@ -41,7 +42,7 @@ const PAGE_URL = `${BASE}/tours/free-walking-tour`;
 // about the city, so these carry the search words.
 const TITLE = "Free Walking Tour Norwich | History, Highlights and Local Tips";
 const DESCRIPTION =
-  "The Norwich Free Walking Tour: two hours of our favourite Norwich history, stories and local tips, with a guide who lives here. Most days at 10:30am from The Forum. Free to book.";
+  "The Norwich Free Walking Tour: two hours of our favourite Norwich history, stories and local tips, with a guide who lives here. Regular dates through the year from The Forum, usually 10:30am. Free to book.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -78,7 +79,7 @@ const tourSchema = {
   "@type": "TouristTrip",
   name: "The Norwich Free Walking Tour",
   description:
-    "A pay what you want walking tour of Norwich city centre, running most days. 2 hours, about 2.5 km. English language. Starts at The Forum, finishes at Norwich Market.",
+    "A pay what you want walking tour of Norwich city centre, running on regular dates through the year. 2 hours, about 2.5 km. English language. Starts at The Forum, finishes at Norwich Market.",
   url: PAGE_URL,
   touristType: ["Culture Seekers", "History Buffs", "Independent Travellers"],
   inLanguage: "en",
@@ -141,7 +142,11 @@ const HERO_SLIDES = [
   { src: "/images/tour/holly-flag-group-lane.jpg", alt: "", position: "38% center" },
 ];
 
-export default function FreeWalkingTourPage() {
+// The "Next walk" date in the info card, read live from the booking app.
+export const revalidate = 300;
+
+export default async function FreeWalkingTourPage() {
+  const { free } = await getNextWalks();
   return (
     <main className="relative" style={{ paddingTop: 0 }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tourSchema) }} />
@@ -175,7 +180,7 @@ export default function FreeWalkingTourPage() {
         phonePhotoBand
         widget={<BookingFrame priority height={520} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />}
       />
-      <InfoBar />
+      <InfoBar next={free} />
       <WhatYouGet stickers={pointStickers} />
       <Testimonials showCta={false} />
       <ProofVideos>{showGuestReels && <GuestReels reels={guestReels} trackingLocation="home_guest" compact />}</ProofVideos>

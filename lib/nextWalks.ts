@@ -5,12 +5,11 @@
 // vars are missing, so cards simply hide the line.
 
 import { getSupabaseClient } from "@/lib/supabase";
+import { londonNow, nextWalkFrom, type NextWalk } from "@/lib/walkDates";
 
 // The free tour's product id in the booking app (rows with no product are
 // free tour walks too).
 const FREE_PRODUCT_ID = "00000000-0000-4000-8000-000000000001";
-
-export type NextWalk = { label: string; spotsLeft: number };
 
 /** Dark History's run, read from the booking app: `last` is the last
     scheduled walk from today on (ISO date), null when none are left.
@@ -23,43 +22,19 @@ export type Walks = { free: NextWalk | null; dark: NextWalk | null; xmas: NextWa
 // A Very Norwich Christmas, its product slug in the booking app.
 const XMAS_SLUG = "a-very-norwich-christmas";
 
-function londonNow() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` };
-}
-
-function addDays(iso: string, n: number) {
-  const d = new Date(`${iso}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-}
-
-function formatTime(hhmm: string) {
-  const [h, m] = hhmm.split(":").map(Number);
-  const suffix = h >= 12 ? "pm" : "am";
-  const h12 = h % 12 === 0 ? 12 : h % 12;
-  return m ? `${h12}:${String(m).padStart(2, "0")}${suffix}` : `${h12}${suffix}`;
-}
-
-function formatWhen(date: string, time: string, today: string) {
-  const t = formatTime(time);
-  if (date === today) return `Today, ${t}`;
-  if (date === addDays(today, 1)) return `Tomorrow, ${t}`;
-  const d = new Date(`${date}T12:00:00Z`);
-  const day = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  return `${day}, ${t}`;
-}
-
 type Row = { date: string; time: string; total_slots: number; booked_slots: number; product_id: string | null };
+
+// Enough for a page saved days ago to still find the walk after next.
+const KEEP = 12;
+
+function toNextWalk(rows: Row[]): NextWalk | null {
+  return nextWalkFrom(
+    rows
+      .filter((r) => r.booked_slots < r.total_slots)
+      .slice(0, KEEP)
+      .map((r) => ({ date: r.date, time: r.time.slice(0, 5), spotsLeft: r.total_slots - r.booked_slots })),
+  );
+}
 
 /** Every walk still to come for one tour (booking-app product slug), for
     its page's dates wording and Google event listings. `known` is false
@@ -139,7 +114,7 @@ export async function getNextWalks(darkSlug?: string): Promise<Walks> {
     }
     // Christmas walk (Tom 2026-11-28: show its next date like Dark History).
     // Its own query, so free tours can't push it out of the 60-row window.
-    let xmasRow: Row | null = null;
+    let xmasRows: Row[] = [];
     {
       const { data: prod } = await sb.rpc("get_product_by_slug", { p_slug: XMAS_SLUG }).maybeSingle();
       const xmasId = (prod as { id?: string } | null)?.id ?? null;
@@ -154,22 +129,13 @@ export async function getNextWalks(darkSlug?: string): Promise<Walks> {
           .order("date")
           .order("time")
           .limit(20);
-        xmasRow =
-          ((xr ?? []) as Row[]).find(
-            (r) => r.booked_slots < r.total_slots && (r.date > now.date || r.time.slice(0, 5) > now.time),
-          ) ?? null;
+        xmasRows = (xr ?? []) as Row[];
       }
     }
-    const pick = (match: (r: Row) => boolean): NextWalk | null => {
-      const r = rows.find(match);
-      return r ? { label: formatWhen(r.date, r.time.slice(0, 5), now.date), spotsLeft: r.total_slots - r.booked_slots } : null;
-    };
     return {
-      free: pick((r) => r.product_id === null || r.product_id === FREE_PRODUCT_ID),
-      dark: darkId ? pick((r) => r.product_id === darkId) : null,
-      xmas: xmasRow
-        ? { label: formatWhen(xmasRow.date, xmasRow.time.slice(0, 5), now.date), spotsLeft: xmasRow.total_slots - xmasRow.booked_slots }
-        : null,
+      free: toNextWalk(rows.filter((r) => r.product_id === null || r.product_id === FREE_PRODUCT_ID)),
+      dark: darkId ? toNextWalk(rows.filter((r) => r.product_id === darkId)) : null,
+      xmas: toNextWalk(xmasRows),
       darkRun,
     };
   } catch {
