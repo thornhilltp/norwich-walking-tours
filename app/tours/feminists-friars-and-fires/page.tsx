@@ -34,7 +34,7 @@ const URL = `https://www.norwichfreewalkingtours.co.uk/tours/${SLUG}`;
 const NAME = "Feminists, Friars and Fires";
 const TITLE = `${NAME} | Norwich History Walking Tour`;
 const DESCRIPTION =
-  "A Norwich history walking tour about the women who changed the city, with badly behaved friars and the fires that nearly finished it off. Saturdays and Sundays at 2pm, 3 April to 2 May 2027. Free to book.";
+  "A Norwich history walking tour about the women who changed the city, with badly behaved friars and the fires that nearly finished it off. Weekends at 2pm, 3 April to 2 May 2027. Free to book.";
 
 // The booking calendar appears by itself once the booking app has walks for
 // this tour; until then the page collects a waiting list.
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 const almendra = Almendra({ weight: "700", subsets: ["latin"], display: "swap" });
 
 // Agreed dates (Tom 2027-01-01), shown until the booking app has the walks.
-const PLANNED = "Saturdays and Sundays at 2pm, 3\u00a0April to 2\u00a0May";
+const PLANNED = "Weekends at 2pm, 3\u00a0April to 2\u00a0May";
 
 // AI-made windows from Tom's Canva. They aren't portraits, and the page says so.
 const WINDOWS = ["emma", "harriet", "elizabeth", "edith"];
@@ -124,7 +124,7 @@ const faqs = (when: string) => [
   },
   {
     q: "When and where is it?",
-    a: `${when ? `${when}.` : "Every Saturday and Sunday at 2pm, from 3 April to 2 May."} It starts at Norwich Cathedral and finishes by Norwich Castle. ${when ? "Pick a date in the booking calendar." : "Booking opens on Monday 15 February."}`,
+    a: `${when ? `${when}.` : "Weekends at 2pm, from 3 April to 2 May."} It starts at Norwich Cathedral and finishes by Norwich Castle. ${when ? "Pick a date in the booking calendar." : "Booking opens on Monday 15 February."}`,
   },
   {
     q: "How much does it cost?",
@@ -164,7 +164,7 @@ export default async function FeministsFriarsFiresPage() {
   const { walks } = await getTourWalks(SLUG);
   const bookable = walks.length > 0;
   const when = bookable
-    ? `${describeDates(walks).slots}, until ${new Date(`${walks[walks.length - 1].date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}`
+    ? `${describeDates(walks).slots.replace("Sat & Sun ", "Weekends at ")}, until ${new Date(`${walks[walks.length - 1].date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}`
     : "";
   const cta = bookable ? "Book your free spot" : "Join the waiting list";
 
@@ -261,7 +261,7 @@ export default async function FeministsFriarsFiresPage() {
                   <div className={s.ticketIn}>
                     <p className={`${s.ticketTitle} ${s.fancy}`}>Booking opens 15&nbsp;February</p>
                     <p className={s.ticketText}>
-                      Walks run every Saturday and Sunday at 2pm, from 3&nbsp;April to 2&nbsp;May. Leave your email and we&apos;ll tell you the day booking opens.
+                      Walks run on weekends at 2pm, from 3&nbsp;April to 2&nbsp;May. Leave your email and we&apos;ll tell you the day booking opens.
                     </p>
                     <HeroWaitlistForm tourInterest={SLUG} tourName={NAME} button="Tell me first" />
                   </div>
