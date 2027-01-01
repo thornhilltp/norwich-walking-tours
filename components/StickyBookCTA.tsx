@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
+import { OFF_SEASON_CTA, useOffSeason } from "@/components/useOffSeason";
 
 /**
- * True while any booking widget iframe is on screen. The bar slides away
+ * True while any booking widget iframe (or off-season sign-up) is on screen. The bar slides away
  * then, so it doesn't cover the booking form people are filling in
  * (Tom 2026-10-24). Widgets mount a tick after the page (BookingFrame
  * computes its src client side), so new iframes are picked up as they appear.
@@ -28,7 +29,7 @@ function useBookingWidgetInView(pathname: string | null) {
     );
     const watched = new Set<Element>();
     const scan = () => {
-      document.querySelectorAll('iframe[src*="norwich-booking"]').forEach((el) => {
+      document.querySelectorAll('iframe[src*="norwich-booking"], [data-waitlist]').forEach((el) => {
         if (watched.has(el)) return;
         watched.add(el);
         io.observe(el);
@@ -57,6 +58,7 @@ function useBookingWidgetInView(pathname: string | null) {
 export function StickyBookCTA() {
   const pathname = usePathname();
   const widgetInView = useBookingWidgetInView(pathname);
+  const offSeason = useOffSeason(pathname);
 
   // Don't render on the booking page
   if (pathname === "/book") return null;
@@ -64,7 +66,7 @@ export function StickyBookCTA() {
   const isTourPage = /^\/tours\/.+/.test(pathname ?? "");
   const href = isTourPage ? "#book" : "/book";
   // The Christmas walk is paid (Tom 2026-11-19), so no "(free)" there.
-  const label = pathname === "/tours/a-very-norwich-christmas" ? "Book your ticket" : "Book your spot (free)";
+  const label = offSeason ? OFF_SEASON_CTA : pathname === "/tours/a-very-norwich-christmas" ? "Book your ticket" : "Book your spot (free)";
   // Tours are bookable now, so name the tour rather than "waitlist" (Tom 2026-10-11)
   const tourSlug = isTourPage ? pathname!.split("/")[2] : "";
   const location = isTourPage ? `sticky_tour_${tourSlug}` : "sticky_mobile";
@@ -77,7 +79,7 @@ export function StickyBookCTA() {
       <a
         href={href}
         tabIndex={widgetInView ? -1 : undefined}
-        onClick={() => trackEvent("book_cta_click", { location })}
+        onClick={() => trackEvent(offSeason ? "notify_cta_click" : "book_cta_click", { location })}
         className="btn-cta flex items-center justify-center gap-2 w-full h-12 bg-brand-accent text-white rounded-xl hover:bg-brand-accent/90 transition-colors duration-150 focus-brand"
       >
         {label}

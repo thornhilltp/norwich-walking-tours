@@ -197,15 +197,18 @@ export function FilmHero() {
 export function TourPolaroids({ next }: { next: Walks }) {
   const cards = tourCards(next)
     .sort((a, b) => HERO_ORDER.indexOf(a.key) - HERO_ORDER.indexOf(b.key));
+  // "Pick your walk." needs a choice of public walks. With only the free
+  // tour and private tours showing, it reads "Walk with us." (Tom 2027-01-01).
+  const [plain, script] = cards.some((c) => c.key === "dark" || c.key === "xmas") ? ["Pick your", "walk."] : ["Walk", "with us."];
   return (
     <section id="pick-your-walk" className="relative scroll-mt-16 overflow-x-clip bg-brand-bg py-14 lg:py-20">
       <div className="brand-container max-w-6xl flex flex-col items-center">
         <h2 className="mb-8 text-center leading-[1.0] md:mb-14">
           <span className="inline text-[clamp(36px,4.4vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em] text-brand-text" style={lora}>
-            Pick your
+            {plain}
           </span>{" "}
           <span className="inline text-[clamp(48px,5.6vw,76px)] font-semibold leading-[0.95] text-brand-accent" style={caveat}>
-            walk.
+            {script}
           </span>
         </h2>
         {/* The width the pile shrinks to (container query units). */}

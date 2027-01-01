@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
+import { OFF_SEASON_CTA, useOffSeason } from "@/components/useOffSeason";
 
 // 'About Tom' link swapped for 'What is a free tour?' per Tom 2026-05-19.
 // Reasoning: the free-tour model is the consideration-stage question first-
@@ -18,16 +19,20 @@ import { trackEvent } from "@/lib/tracking";
 // "Our Tours" dropdown (Tom 2026-09-28). The free tour has its own page
 // since the brand homepage went live. Add a tour here only once its page
 // is real and indexable.
+// Seasonal walks (Tom 2027-01-01): a themed walk sits in this menu only in
+// its season. The rest of the year its page stays live for Google, linked
+// from the footer. Put its line back when its dates are in the booking app:
+//   { label: "Dark History Tour", href: "/tours/dark-history-of-norwich" }          Oct, Nov
+//   { label: "A Very Norwich Christmas", href: "/tours/a-very-norwich-christmas" }  Dec
+// Private Tours moved in here so the menu never holds a single tour.
 const tourLinks = [
   { label: "Free Walking Tour", href: "/tours/free-walking-tour" },
-  { label: "Dark History Tour", href: "/tours/dark-history-of-norwich" },
-  { label: "A Very Norwich Christmas", href: "/tours/a-very-norwich-christmas" },
+  { label: "Private Tours", href: "/private-tours" },
 ];
 
 const navLinks = [
   { label: "Our Guides", href: "/our-guides" },
   { label: "What Is a Free Tour?", href: "/what-is-a-free-tour" },
-  { label: "Private Tours", href: "/private-tours" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -43,7 +48,11 @@ export function Nav() {
   // widget on the page, so the nav button books that, not the free tour.
   const onXmas = pathname === "/tours/a-very-norwich-christmas";
   const bookHref = onHome ? "/#pick-your-walk" : onXmas ? "#book" : "/book";
-  const bookLabel = onXmas ? "Book your ticket" : "Book a tour";
+  // Out of season it asks for an email instead. Dark History's button books
+  // the free tour (/book), so it stays as it is.
+  const xmasOff = useOffSeason(pathname) && onXmas;
+  const bookLabel = xmasOff ? OFF_SEASON_CTA : onXmas ? "Book your ticket" : "Book a tour";
+  const bookEvent = xmasOff ? "notify_cta_click" : "book_cta_click";
   const toWalks = (e: { preventDefault: () => void }) => {
     const el = onHome ? document.getElementById("pick-your-walk") : null;
     if (!el) return;
@@ -207,7 +216,7 @@ export function Nav() {
             <a
               href={bookHref}
               onClick={(e) => {
-                trackEvent("book_cta_click", { location: "nav_desktop" });
+                trackEvent(bookEvent, { location: "nav_desktop" });
                 toWalks(e);
               }}
               className="btn-cta inline-flex items-center h-10 px-5 text-base bg-brand-accent hover:bg-brand-accent/90 text-white rounded-xl transition-colors duration-150 focus-brand"
@@ -280,7 +289,7 @@ export function Nav() {
             <a
               href={bookHref}
               onClick={(e) => {
-                trackEvent("book_cta_click", { location: "nav_mobile" });
+                trackEvent(bookEvent, { location: "nav_mobile" });
                 setMobileOpen(false);
                 toWalks(e);
               }}

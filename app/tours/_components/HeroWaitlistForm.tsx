@@ -15,9 +15,11 @@ const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 export function HeroWaitlistForm({
   tourInterest,
   tourName,
+  button = "Join the waiting list",
 }: {
   tourInterest: string;
   tourName: string;
+  button?: string;
 }) {
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
@@ -75,7 +77,7 @@ export function HeroWaitlistForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
+    <form onSubmit={handleSubmit} data-waitlist="" className="flex flex-col gap-3" noValidate>
       <label className="sr-only" aria-hidden="true">
         Leave this field empty
         <input
@@ -105,7 +107,7 @@ export function HeroWaitlistForm({
         disabled={status === "submitting"}
         className="btn-cta inline-flex w-full items-center justify-center h-12 px-6 bg-brand-accent text-white rounded-xl hover:bg-brand-accent/90 transition-colors duration-150 disabled:opacity-60"
       >
-        {status === "submitting" ? "Sending…" : "Join the waiting list"}
+        {status === "submitting" ? "Sending…" : button}
       </button>
       {status === "error" && (
         <p className="text-sm text-red-700 m-0" style={lora} role="alert">

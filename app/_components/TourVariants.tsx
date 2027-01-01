@@ -376,7 +376,14 @@ const PILE4 = [
   { left: 512, top: 52, rot: -1 },
   { left: 768, top: 12, rot: 3 },
 ];
-const pileW = (n: number) => (n > 3 ? 1004 : 676);
+// Two prints between seasons (free tour and private only, Tom 2027-01-01):
+// side by side and centred, so bigger on phones. Room on the right for the
+// luggage tag, which hangs off the private print.
+const PILE2 = [
+  { left: 8, top: 30, rot: -3 },
+  { left: 268, top: 10, rot: 2 },
+];
+const pileW = (n: number) => (n > 3 ? 1004 : n === 2 ? 540 : 676);
 
 function FrameLines({ c, onDark }: { c: TourCardData; onDark: boolean }) {
   const ask = c.key === "private" ? "Ask about a date" : "See dates & book";
@@ -456,6 +463,7 @@ export function HeroPolaroids({
     return () => ro.disconnect();
   }, [full, cards.length]);
   const four = cards.length > 3;
+  const two = cards.length === 2;
   return (
     <div id="tours" className="scroll-mt-20">
       {/* Phones and tablets (header use only; full mode is the pile everywhere) */}
@@ -478,15 +486,15 @@ export function HeroPolaroids({
       {/* Desktop: a loose pile of prints */}
       <div
         ref={fit}
-        className={full ? (four ? "w-full h-[min(470px,calc(100cqw*0.4681))]" : "w-full h-[min(470px,calc(100cqw*0.6953))]") : "contents"}
+        className={full ? (four ? "w-full h-[min(470px,calc(100cqw*0.4681))]" : two ? "w-full h-[min(470px,calc(100cqw*0.8704))]" : "w-full h-[min(470px,calc(100cqw*0.6953))]") : "contents"}
         style={full && scale !== null ? { height: PILE_H * scale } : undefined}
       >
       <ol
-        className={`relative hidden ${full ? "!block left-1/2" : "lg:block"} m-0 list-none p-0 h-[470px] ${four ? "w-[1004px]" : "w-[676px]"}`}
+        className={`relative hidden ${full ? "!block left-1/2" : "lg:block"} m-0 list-none p-0 h-[470px] ${four ? "w-[1004px]" : two ? "w-[540px]" : "w-[676px]"}`}
         style={full ? { transform: `translateX(-50%) scale(${scale ?? 1})`, transformOrigin: "top center" } : undefined}
       >
         {cards.map((c, i) => {
-          const p = four ? PILE4[i % PILE4.length] : PILE[i % PILE.length];
+          const p = four ? PILE4[i % PILE4.length] : two ? PILE2[i] : PILE[i % PILE.length];
           return (
             <li
               key={c.key}

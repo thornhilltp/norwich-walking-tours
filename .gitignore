@@ -46,3 +46,6 @@ next-env.d.ts
 /.scratch/
 /public/Morrie Good Photos/
 
+
+# google ai radar: private reports, Search Console numbers and keys
+/google-ai-radar/

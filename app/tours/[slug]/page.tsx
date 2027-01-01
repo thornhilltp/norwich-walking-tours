@@ -68,8 +68,14 @@ const PUBLISHED = {
   faqHalloween: "most evenings from 16 October to 6 November at 6pm",
 };
 
+// Out of season, with no walks in the booking app (Tom 2027-01-01: themed
+// walks are seasonal; Dark History runs in October and November).
+const OFF_SEASON = "Back in October and November";
+// Its buttons then lead to an email sign-up instead of an empty calendar.
+const OFF_SEASON_CTA = "Tell me when it's back";
+
 function runSeo(desc: string, r: RunInfo) {
-  return desc.replace(PUBLISHED.seo, r.empty ? "new dates coming soon" : `${r.pattern.toLowerCase()} at ${r.timeLabel} until ${r.untilShort}`);
+  return desc.replace(PUBLISHED.seo, r.empty ? "back in October and November" : `${r.pattern.toLowerCase()} at ${r.timeLabel} until ${r.untilShort}`);
 }
 
 function runFaqs(faqs: Details["faqs"], r: RunInfo) {
@@ -80,7 +86,7 @@ function runFaqs(faqs: Details["faqs"], r: RunInfo) {
     .map((f) => ({
       ...f,
       a: f.a
-        .replace(`${PUBLISHED.faqWhen} Pick a date in the booking calendar.`, r.empty ? "New dates are coming soon." : `${PUBLISHED.faqWhen} Pick a date in the booking calendar.`)
+        .replace(`${PUBLISHED.faqWhen} Pick a date in the booking calendar.`, r.empty ? "It's back in October and November." : `${PUBLISHED.faqWhen} Pick a date in the booking calendar.`)
         .replace(PUBLISHED.faqWhen, `${r.pattern} at ${r.timeLabel} until ${r.untilLong}.`)
         .replace(PUBLISHED.faqHalloween, `${r.pattern.toLowerCase()} at ${r.timeLabel} until ${r.untilLong}`),
     }));
@@ -202,13 +208,14 @@ export default async function TourPage({ params }: { params: { slug: string } })
   // keep their typed-in words.
   const upcoming = await upcomingWalks(d);
   const run = upcoming ? describeRun(upcoming.walks) : null;
-  const byline = run && tour.byline?.startsWith("Exclusive") ? (run.empty ? "New dates coming soon" : `Exclusive: until ${run.untilLong}`) : tour.byline;
-  const whenLine = run ? (run.empty ? "New dates coming soon" : `${run.pattern} until ${run.untilShort}`) : "Most evenings, 16 Oct to 6 Nov";
+  const byline = run && tour.byline?.startsWith("Exclusive") ? (run.empty ? OFF_SEASON : `Exclusive: until ${run.untilLong}`) : tour.byline;
+  const whenLine = run ? (run.empty ? OFF_SEASON : `${run.pattern} until ${run.untilShort}`) : "Most evenings, 16 Oct to 6 Nov";
+  const offSeason = Boolean(d.bookingTour && run?.empty);
   const description = run ? runSeo(d.seoDescription ?? d.promise, run) : d.seoDescription ?? d.promise;
   const faqs = run ? runFaqs(d.faqs, run) : d.faqs;
 
   return (
-    <main className="bg-brand-bg" data-dark-tour={d.murderBoard ? "" : undefined}>
+    <main className="bg-brand-bg" data-dark-tour={d.murderBoard ? "" : undefined} data-off-season={offSeason ? "" : undefined}>
       {/* Dark tours: every green booking button (hero, Dare section, nav,
           sticky bar, email sign-up) gets Eater lettering and a soft green
           glow (Tom 2026-10-11). Styled here because the nav and sticky bar
@@ -403,7 +410,7 @@ export default async function TourPage({ params }: { params: { slug: string } })
                 href={d.bookingTour ? "#book" : "#notify"}
                 className="btn-cta inline-flex items-center justify-center h-12 px-8 text-lg bg-brand-accent hover:bg-brand-accent/90 text-white rounded-xl transition-colors duration-150 focus-brand"
               >
-                {d.bookingTour ? "Book your spot (free)" : "Notify me when dates open"}
+                {offSeason ? OFF_SEASON_CTA : d.bookingTour ? "Book your spot (free)" : "Notify me when dates open"}
                 <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </a>
               <a
@@ -488,7 +495,22 @@ export default async function TourPage({ params }: { params: { slug: string } })
 
           {/* Widget slot - the booking iframe drops in here when the
               tour is bookable. Until then, the waiting-list signup itself. */}
-          {d.bookingTour ? (
+          {offSeason ? (
+            <div className="w-full max-w-md mx-auto lg:mx-0">
+              <aside id="book" className="scroll-mt-28 bg-white rounded-2xl shadow-xl p-6 text-center">
+                <p className="text-[22px] font-bold leading-snug text-brand-text mb-2" style={lora}>
+                  {OFF_SEASON}
+                </p>
+                <p className="text-[15.5px] text-muted-foreground leading-relaxed mb-5" style={lora}>
+                  Leave your email and we&apos;ll tell you as soon as the new dates are up.
+                </p>
+                <HeroWaitlistForm tourInterest={tour.slug} tourName={tour.name.replace(/^The /, "")} button={OFF_SEASON_CTA} />
+              </aside>
+              <div className="mt-6 flex justify-center">
+                <PartnerLogosInverted size="sm" label="Featured on" />
+              </div>
+            </div>
+          ) : d.bookingTour ? (
             <div className="w-full max-w-md mx-auto lg:mx-0">
               <div
                 id="book"
@@ -861,7 +883,7 @@ export default async function TourPage({ params }: { params: { slug: string } })
                       href={d.bookingTour ? "#book" : "#notify"}
                       className="btn-cta inline-flex items-center justify-center h-12 px-8 text-lg bg-brand-accent hover:bg-brand-accent/90 text-white rounded-xl transition-colors duration-150 focus-brand"
                     >
-                      {d.bookingTour ? "Book your free spot" : "Join the waiting list"}
+                      {offSeason ? OFF_SEASON_CTA : d.bookingTour ? "Book your free spot" : "Join the waiting list"}
                       <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
                     </a>
                   </div>
@@ -1192,13 +1214,13 @@ export default async function TourPage({ params }: { params: { slug: string } })
               </span>
             </h2>
             <p className="m-0 text-[17px] text-white/80" style={lora}>
-              Selected evenings, 6pm (1h 30m). City Hall steps to Tombland Alley.
+              {offSeason ? `${OFF_SEASON}, 6pm (1h 30m).` : "Selected evenings, 6pm (1h 30m)."} City Hall steps to Tombland Alley.
             </p>
             <a
               href="#book"
               className="btn-cta inline-flex items-center justify-center h-12 px-8 text-lg bg-brand-accent hover:bg-brand-accent/90 text-white rounded-xl transition-colors duration-150 focus-brand"
             >
-              Book your free spot
+              {offSeason ? OFF_SEASON_CTA : "Book your free spot"}
               <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
             </a>
             <p className="m-0 text-[14px] text-white/60" style={lora}>

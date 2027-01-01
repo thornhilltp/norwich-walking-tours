@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { BookingFrame } from "@/components/BookingFrame";
 import { PartnerLogosInverted } from "@/components/PartnerLogosInverted";
 import { EmailCapture } from "@/components/EmailCapture";
+import { HeroWaitlistForm } from "@/app/tours/_components/HeroWaitlistForm";
 import { ScrollSticker } from "@/components/ScrollSticker";
 import { GuideReviews } from "@/app/our-guides/_components/GuideReviews";
 import {
@@ -78,6 +79,11 @@ const PUBLISHED: RunWalk[] = [
   { date: "2026-12-19", time: "14:00", spotsLeft: 1 },
 ];
 
+// Out of season, with no walks in the booking app (seasonal, Tom 2026-12-29).
+const OFF_SEASON = "Back in December";
+// Its buttons then lead to an email sign-up instead of an empty calendar.
+const OFF_SEASON_CTA = "Tell me when it's back";
+
 async function getRun() {
   const run = await getTourWalks(BOOKING_TOUR);
   const walks = run.known ? run.walks : PUBLISHED.filter((w) => w.date >= londonToday());
@@ -89,7 +95,7 @@ async function getRun() {
     empty: info.empty,
     until: info.untilShort,
     // Facts card: "Sat 5, Thu 10 and Fri 11 Dec. Thu & Fri 6pm, Sat 2pm (90 min)"
-    when: info.empty ? "New dates coming soon" : `${dates.dateList}. ${dates.slots} (90 min)`,
+    when: info.empty ? OFF_SEASON : `${dates.dateList}. ${dates.slots} (90 min)`,
     whenLong: dates.long,
     description: `A 90-minute Christmas walking tour of Norwich, from Chantry Place to the Cathedral. Crackers, mince pies, a royal Christmas and the year it was cancelled. ${info.empty ? "" : `Until ${info.untilShort}, `}£12 adults, £9 children.`,
   };
@@ -150,7 +156,7 @@ const faqs = (whenLong: string) => [
   // hidden until decided.
   {
     q: "When and where is it?",
-    a: `${whenLong ? `The walks still to come: ${whenLong}.` : "New dates coming soon."} We meet in Chantry Place square, Norwich NR2 1SH, and finish about 90 minutes later at Norwich Cathedral. Pick a date in the booking calendar.`,
+    a: `${whenLong ? `The walks still to come: ${whenLong}.` : "It's back in December."} We meet in Chantry Place square, Norwich NR2 1SH, and finish about 90 minutes later at Norwich Cathedral.${whenLong ? " Pick a date in the booking calendar." : ""}`,
   },
   {
     q: "How much is it?",
@@ -246,7 +252,7 @@ export default async function ChristmasTourPage() {
   const lastWalk = walks[walks.length - 1];
 
   return (
-    <main className="bg-brand-bg" data-xmas-tour="">
+    <main className="bg-brand-bg" data-xmas-tour="" data-off-season={run.empty ? "" : undefined}>
       {/* Every green booking button on this page, the nav and the phone bar
           goes berry red in Mountains of Christmas (same trick as Dark
           History's Eater buttons: the nav and sticky bar live in the layout,
@@ -372,7 +378,7 @@ export default async function ChristmasTourPage() {
         <div className="relative brand-container pt-32 pb-24 lg:pt-36 lg:pb-28 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center">
           <div className="text-center lg:text-left min-w-0">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full text-white text-[19px]" style={{ ...xmasStyle, backgroundColor: RED }}>
-              {run.empty ? "New for Christmas" : `New for Christmas: until ${run.until}`}
+              {run.empty ? OFF_SEASON : `New for Christmas: until ${run.until}`}
             </span>
 
             <h1 className="mt-4 leading-[0.95]" style={{ textShadow: "0 2px 10px rgba(0,0,0,0.55)" }}>
@@ -389,7 +395,7 @@ export default async function ChristmasTourPage() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3">
-              <BookButton>Book your ticket</BookButton>
+              <BookButton>{run.empty ? OFF_SEASON_CTA : "Book your ticket"}</BookButton>
               <a
                 href="/tours/free-walking-tour"
                 className="italic text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
@@ -439,7 +445,19 @@ export default async function ChristmasTourPage() {
                 <HollySticker className="h-10 w-14" />
               </ScrollSticker>
               <div className="rounded-2xl overflow-hidden">
-                <BookingFrame tour={BOOKING_TOUR} priority height={560} title="Book A Very Norwich Christmas" />
+                {run.empty ? (
+                  <div className="p-6 text-center">
+                    <p className="text-[30px] leading-tight mb-2" style={{ ...xmasStyle, color: RED }}>
+                      {OFF_SEASON}
+                    </p>
+                    <p className="text-[15.5px] text-muted-foreground leading-relaxed mb-5" style={lora}>
+                      Leave your email and we&apos;ll tell you as soon as the new dates are up.
+                    </p>
+                    <HeroWaitlistForm tourInterest={SLUG} tourName="Very Norwich Christmas" button={OFF_SEASON_CTA} />
+                  </div>
+                ) : (
+                  <BookingFrame tour={BOOKING_TOUR} priority height={560} title="Book A Very Norwich Christmas" />
+                )}
               </div>
             </div>
             <p className="mt-3 text-center text-[13px] text-white/85" style={lora}>
