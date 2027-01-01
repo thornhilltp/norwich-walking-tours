@@ -11,6 +11,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.norwichfreewalkingtours.co.uk/private-tours",
   },
+  // Own share text: the site-wide one says "Book your spot free", which is
+  // the free tour's deal, not a quoted private tour's.
+  openGraph: {
+    title: "Private Walking Tours of Norwich",
+    description:
+      "Your own guide, your own start time and a route built around your group. Tell us your date and group size for a price.",
+    url: "https://www.norwichfreewalkingtours.co.uk/private-tours",
+    type: "website",
+    images: [
+      {
+        url: "/images/tour/group-cathedral-flag.jpg",
+        alt: "A tour group posing with their guides and the green flag in the grounds of Norwich Cathedral",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Private Walking Tours of Norwich",
+    description:
+      "Your own guide, your own start time and a route built around your group. Tell us your date and group size for a price.",
+    images: ["/images/tour/group-cathedral-flag.jpg"],
+  },
 };
 
 const serviceSchema = {
@@ -50,7 +72,7 @@ const occasions = [
   {
     icon: Star,
     title: "Celebrations",
-    body: "Birthdays, hen and stag parties, anniversaries. We know the best spots for a group photo and the best pubs to finish in.",
+    body: "Birthdays, hen and stag parties, anniversaries. We'll show you our favourite spots for a group photo and our favourite pubs to finish in.",
   },
   {
     icon: MapPin,
@@ -59,20 +81,20 @@ const occasions = [
   },
   {
     icon: Clock,
-    title: "School & Education",
-    body: "Curriculum-linked tours for school groups. Norwich has 900 years of history to draw from. We make it stick.",
+    title: "Schools & Universities",
+    body: "Bringing a class, a course or a welcome week group? Tell us their age and what they're studying, and we'll shape the stories around it.",
   },
 ];
 
 const options = [
   {
     duration: "1 Hour",
-    stops: "5 key stops",
+    stops: "A short walk round the centre",
     ideal: "Corporate lunch breaks, short visits",
   },
   {
     duration: "2 Hours",
-    stops: "8 stops + deeper stories",
+    stops: "The highlights + deeper stories",
     ideal: "Most groups, the sweet spot",
   },
   {
@@ -231,9 +253,14 @@ export default function PrivateToursPage() {
               </div>
             ))}
           </div>
-          <p className="text-center mt-6 font-lora text-sm text-muted-foreground">
-            Pricing on enquiry. We&apos;ll match your budget where we can.
-          </p>
+          <div className="mt-10 max-w-2xl mx-auto text-center">
+            <h3 className="font-caveat text-3xl md:text-4xl font-bold text-brand-text mb-3">
+              How much does a private tour cost?
+            </h3>
+            <p className="font-lora text-base text-muted-foreground leading-relaxed">
+              It depends on your group size, how long you&apos;d like and the route. Tell us those and we&apos;ll send you a price within 24 hours. Got a budget? Say so, and we&apos;ll match it where we can. We&apos;ll agree the start time and meeting place with you too.
+            </p>
+          </div>
         </div>
       </section>
 

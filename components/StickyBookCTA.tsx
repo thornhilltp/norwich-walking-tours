@@ -64,12 +64,16 @@ export function StickyBookCTA() {
   if (pathname === "/book") return null;
 
   const isTourPage = /^\/tours\/.+/.test(pathname ?? "");
-  const href = isTourPage ? "#book" : "/book";
+  // Private tours are quoted, not booked, so the bar goes to the enquiry form
+  // and fires its own event, never a booking click (Tom 2027-01-01).
+  const isPrivate = pathname === "/private-tours";
+  const href = isTourPage ? "#book" : isPrivate ? "/contact" : "/book";
   // The Christmas walk is paid (Tom 2026-11-19), so no "(free)" there.
-  const label = offSeason ? OFF_SEASON_CTA : pathname === "/tours/a-very-norwich-christmas" ? "Book your ticket" : "Book your spot (free)";
+  const label = offSeason ? OFF_SEASON_CTA : isPrivate ? "Ask about a private tour" : pathname === "/tours/a-very-norwich-christmas" ? "Book your ticket" : "Book your spot (free)";
   // Tours are bookable now, so name the tour rather than "waitlist" (Tom 2026-10-11)
   const tourSlug = isTourPage ? pathname!.split("/")[2] : "";
-  const location = isTourPage ? `sticky_tour_${tourSlug}` : "sticky_mobile";
+  const location = isTourPage ? `sticky_tour_${tourSlug}` : isPrivate ? "sticky_private" : "sticky_mobile";
+  const event = offSeason ? "notify_cta_click" : isPrivate ? "private_enquiry_click" : "book_cta_click";
 
   return (
     <div
@@ -79,7 +83,7 @@ export function StickyBookCTA() {
       <a
         href={href}
         tabIndex={widgetInView ? -1 : undefined}
-        onClick={() => trackEvent(offSeason ? "notify_cta_click" : "book_cta_click", { location })}
+        onClick={() => trackEvent(event, { location })}
         className="btn-cta flex items-center justify-center gap-2 w-full h-12 bg-brand-accent text-white rounded-xl hover:bg-brand-accent/90 transition-colors duration-150 focus-brand"
       >
         {label}

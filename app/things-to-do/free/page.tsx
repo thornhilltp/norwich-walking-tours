@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 const SITE_URL = "https://www.norwichfreewalkingtours.co.uk";
 const PAGE_URL = `${SITE_URL}/things-to-do/free`;
 const PUBLISHED = "2026-04-30";
+const UPDATED = "2027-01-01";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -47,7 +48,7 @@ const articleSchema = {
   url: PAGE_URL,
   mainEntityOfPage: PAGE_URL,
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: UPDATED,
   inLanguage: "en-GB",
   author: {
     "@type": "Organization",
@@ -148,7 +149,7 @@ const items: FreeThingItem[] = [
     body: (
       <>
         <p>
-          A Victorian sunken garden hidden behind a hotel. Free to enter (donations welcome and worth it). Most locals don&apos;t even know it exists. Quiet, weird, beautiful.
+          A Victorian sunken garden hidden behind a hotel. Nearly free: they ask for a £2 donation each, and it&apos;s worth it. Most locals don&apos;t even know it exists. Quiet, weird, beautiful.
         </p>
         <p>
           Bring a book. Sit on the steps of the gothic fountain. It&apos;s 200 yards from the city centre and feels like a different decade.{" "}
@@ -214,6 +215,26 @@ const items: FreeThingItem[] = [
         Saving the best for last. After the cathedral closes, the Close itself stays open and quiet. Catch the cathedral&apos;s west front in low light. There are benches. There&apos;s usually nobody around. It&apos;s one of those small, free things that locals do and visitors mostly miss.
       </p>
     ),
+  },
+];
+
+// "Only got one day?": the list above, put in order.
+const oneDay = [
+  {
+    when: "Morning",
+    what: "Start with the free walking tour. 10:30am on selected days, two hours, and you get your bearings for the rest of the day.",
+  },
+  {
+    when: "Lunch",
+    what: "The tour finishes at Norwich Market, so eat there. Then get lost in the Lanes next door.",
+  },
+  {
+    when: "Afternoon",
+    what: "Wander down Elm Hill to Norwich Cathedral. It's free to go in, so take your time in the Cloisters.",
+  },
+  {
+    when: "Before you go",
+    what: "Walk the river path from Pulls Ferry, then sit in the Cathedral Close as the light drops.",
   },
 ];
 
@@ -294,6 +315,36 @@ export default function FreeThingsToDoNorwichPage() {
                 </div>
               </div>
             ))}
+          </section>
+
+          {/* One-day plan */}
+          <section id="one-day" aria-labelledby="one-day-heading" className="mt-14 scroll-mt-32">
+            <h2
+              id="one-day-heading"
+              className="font-caveat text-4xl md:text-5xl font-bold text-brand-text text-center leading-tight mb-2"
+            >
+              Only got one day in Norwich?
+            </h2>
+            <p className="font-lora text-base text-muted-foreground text-center leading-relaxed mb-8">
+              Here&apos;s how we&apos;d spend it. All on foot, and the only costs are lunch and whatever you tip.
+            </p>
+            <ol className="relative ml-2 sm:mx-auto sm:max-w-xl border-l-2 border-dashed border-brand-accent/50 flex flex-col gap-7">
+              {oneDay.map((step) => (
+                <li key={step.when} className="relative pl-7">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[9px] top-2 h-4 w-4 rounded-full bg-brand-accent ring-4 ring-brand-bg"
+                  />
+                  <h3 className="font-caveat text-2xl md:text-3xl font-bold text-brand-accent leading-tight mb-1">
+                    {step.when}
+                  </h3>
+                  <p className="font-lora text-base text-muted-foreground leading-relaxed">{step.what}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 font-lora text-base text-muted-foreground leading-relaxed text-center">
+              No tour that day? Start at the Cathedral and finish at the Market.
+            </p>
           </section>
 
           {/* Closing CTA */}
