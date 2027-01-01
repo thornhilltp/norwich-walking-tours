@@ -4,7 +4,7 @@
 // widget goes once dates are on sale). Same /api/subscribe call, consent
 // line and tracking as EmailCapture, sized for a card.
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Check } from "lucide-react";
 import { trackEvent } from "@/lib/tracking";
 
@@ -21,6 +21,8 @@ export function HeroWaitlistForm({
   tourName: string;
   button?: string;
 }) {
+  // A page can carry two of these forms, so the field needs its own id.
+  const fieldId = `waitlist-${useId()}`;
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -88,11 +90,11 @@ export function HeroWaitlistForm({
           onChange={(e) => setTrap(e.target.value)}
         />
       </label>
-      <label htmlFor={`waitlist-${tourInterest}`} className="sr-only">
+      <label htmlFor={fieldId} className="sr-only">
         Email address
       </label>
       <input
-        id={`waitlist-${tourInterest}`}
+        id={fieldId}
         type="email"
         required
         value={email}

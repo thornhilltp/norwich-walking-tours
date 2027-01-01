@@ -171,6 +171,8 @@ interface FAQProps {
   schemaItems?: { q: string; a: string }[];
   /** Black section, white text (Dark History page). */
   dark?: boolean;
+  /** Question to show already open (0 is the first). */
+  defaultOpen?: number;
 }
 
 // Number of FAQs always visible on mobile. The rest stay in the DOM
@@ -179,9 +181,9 @@ interface FAQProps {
 // unaffected — always shows all FAQs.
 const MOBILE_VISIBLE_COUNT = 8;
 
-export function FAQ({ customHeading, items, emitSchema = true, schemaItems, dark = false }: FAQProps = {}) {
+export function FAQ({ customHeading, items, emitSchema = true, schemaItems, dark = false, defaultOpen }: FAQProps = {}) {
   const list = items ?? faqs;
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen ?? null);
   const [showAllMobile, setShowAllMobile] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
