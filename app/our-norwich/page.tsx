@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A free email about our fine city";
 const DESCRIPTION =
-  "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email, once a month.";
+  "A free monthly email about our favourite Norwich stories, from the guides at Norwich Free Walking Tours. History, folklore and mostly weird stuff.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 
 const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 
+// The words match the launch carousel, in Tom's own loose phrasing (Tom
+// 2027-01-01). Don't tidy the grammar.
+//
 // One screen on purpose: name, why it exists, email box (Tom 2026-12-30). The
 // reason: the guides already share this stuff with each other. The pictures
 // are the four guides, because their personalities are the point.
@@ -44,11 +47,11 @@ export default function OurNorwichPage() {
                 Our Norwich
               </h1>
               <p className="text-balance mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
-                We&apos;re tour guides, so we&apos;re always telling each other stuff about Norwich. Stories, tips,
-                some weird thing one of us has just found out. Thought you might like it too.
+                We&apos;ve started a free monthly email about our favourite Norwich stories.
               </p>
               <p className="text-balance mt-3 mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
-                A free email, once a month.
+                It&apos;s the history, folklore and stories that we find that we share with each other. It&apos;s mostly
+                weird stuff.
               </p>
               <NewsletterForm id="our-norwich-email" />
             </div>
