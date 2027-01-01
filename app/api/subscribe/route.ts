@@ -1,23 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getZohoTransporter } from "@/lib/zohoMail";
 import { getSupabaseClient } from "@/lib/supabase";
+import { addReader, type ListResult } from "@/lib/ourNorwichList";
 
 // ── Simple in-memory rate limiter ─────────────────────────────────────────────
 const rateLimitMap = new Map<string, number[]>();
 const RATE_LIMIT_MAX = 3;
+// Higher for the newsletter: ads and posts bring several people at once from
+// the same cafe, office or phone network.
+const RATE_LIMIT_MAX_NEWSLETTER = 10;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 
-function isRateLimited(ip: string): boolean {
+function isRateLimited(ip: string, max: number): boolean {
   const now = Date.now();
   const timestamps = (rateLimitMap.get(ip) ?? []).filter(
     (t) => now - t < RATE_LIMIT_WINDOW_MS
   );
-  if (timestamps.length >= RATE_LIMIT_MAX) return true;
+  if (timestamps.length >= max) return true;
   rateLimitMap.set(ip, [...timestamps, now]);
   return false;
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
+const NEWSLETTER_LIST = "our-norwich";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function sanitizeText(value: unknown, maxLength: number): string | null {
@@ -41,15 +46,16 @@ export async function POST(request: NextRequest) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 
-  if (isRateLimited(ip)) {
-    return NextResponse.json(
-      { error: "Too many requests. Please wait a few minutes and try again." },
-      { status: 429 }
-    );
-  }
-
   try {
     const body = await request.json();
+
+    const limit = body.list === NEWSLETTER_LIST ? RATE_LIMIT_MAX_NEWSLETTER : RATE_LIMIT_MAX;
+    if (isRateLimited(ip, limit)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait a few minutes and try again." },
+        { status: 429 }
+      );
+    }
 
     // Honeypot
     if (body._trap) {
@@ -82,7 +88,12 @@ export async function POST(request: NextRequest) {
       rawInterest && /^[a-z0-9-]+$/.test(rawInterest) ? rawInterest : null;
 
     // Where the signup came from. Whitelisted; anything else falls back.
-    const source = body.source === "updates" ? "updates" : "homepage";
+    const source =
+      body.list === NEWSLETTER_LIST
+        ? "our-norwich"
+        : body.source === "updates"
+          ? "updates"
+          : "homepage";
 
     const timestamp = new Date().toISOString();
 
@@ -93,7 +104,37 @@ export async function POST(request: NextRequest) {
     const supabase = getSupabaseClient();
     let alreadySubscribed = false;
 
-    if (supabase) {
+    // The Our Norwich newsletter is its own list, kept as a tag in
+    // subscriber_interests. Newsletter readers are not added to `subscribers`
+    // (the "new tours first" list): they only agreed to the newsletter. The tag
+    // is the only record of the signup, so any failure here must reach the
+    // reader instead of being logged and swallowed.
+    const newsletter = body.list === NEWSLETTER_LIST;
+    let listResult: ListResult = "ok";
+
+    if (newsletter) {
+      const rawUtm = sanitizeText(body.utm_source, 32)?.toLowerCase();
+      const utm = rawUtm && /^[a-z0-9_-]+$/.test(rawUtm) ? rawUtm : null;
+      const { error } = supabase
+        ? await supabase.from("subscriber_interests").insert({
+            email: email.toLowerCase(),
+            tour_slug: NEWSLETTER_LIST,
+            source: utm ? `our-norwich-page:${utm}` : "our-norwich-page",
+          })
+        : { error: { code: "no-env", message: "Supabase env vars not set" } };
+      if (error?.code === "23505") {
+        alreadySubscribed = true;
+      } else if (error) {
+        console.error("[Subscribe] newsletter insert failed:", error);
+        return NextResponse.json(
+          { error: "Something went wrong. Please try again." },
+          { status: 500 }
+        );
+      }
+      // Readers who are already on the list are sent through too, without a
+      // second welcome: they may have unsubscribed and come back.
+      listResult = await addReader(email.toLowerCase(), { welcome: !alreadySubscribed });
+    } else if (supabase) {
       const { error } = await supabase
         .from("subscribers")
         .insert({ email, source });
@@ -132,7 +173,8 @@ export async function POST(request: NextRequest) {
     }
 
     // ── 2. Fire Zoho SMTP notification (only for genuinely new subscribers) ──
-    if (!alreadySubscribed) {
+    const needsAdding = newsletter && listResult !== "ok";
+    if (!alreadySubscribed || listResult === "failed") {
       const transporter = getZohoTransporter();
       if (transporter) {
         const safeEmail = escapeHtml(email);
@@ -141,10 +183,12 @@ export async function POST(request: NextRequest) {
           const info = await transporter.sendMail({
             from: `"Norwich Free Tour" <${process.env.ZOHO_EMAIL}>`,
             to: "hello@norwichfreewalkingtours.co.uk",
-            subject: tourInterest
+            subject: newsletter
+              ? `${needsAdding ? "CHECK IN RESEND, " : ""}New Our Norwich reader: ${email}`
+              : tourInterest
               ? `New waiting-list signup (${tourInterest}): ${email}`
               : `New subscriber: ${email}`,
-            text: `New email subscription\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${timestamp}\nIP: ${ip}`,
+            text: `New email subscription\n\nEmail: ${email}\nSource: ${source}\nTimestamp: ${timestamp}\nIP: ${ip}${needsAdding ? "\n\nThis person is saved, but may not be on the Our Norwich list in Resend or may not have had the welcome email." : ""}`,
             html: `
               <h2>New email subscription</h2>
               <p><strong>Email:</strong> ${safeEmail}</p>

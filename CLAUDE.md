@@ -146,6 +146,20 @@ Live About page since 2026-08-09 (`f65e054`), replacing the solo `/about`. Per-g
 ### `/roys-plaza` — Parody petition page
 Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core booking funnel.
 
+### `/our-norwich` — newsletter sign-up
+"Our Norwich" (Tom 2026-12-29). A story-led email, separate from the "new tours first" list at `/updates`. Page: `app/our-norwich/page.tsx`, form: `NewsletterForm.tsx` beside it.
+- **Separate list, no overlap.** Signups go to `subscriber_interests` with `tour_slug = 'our-norwich'`, never to `subscribers`. Joining one list is not consent for the other.
+- `?utm_source=instagram` on a link is stored with the signup (`our-norwich-page:instagram`), so posts and ads can be compared.
+- The sticky booking bar is hidden here: the email box is the one action.
+- The cookie card is a shorter version on `/our-norwich` pages on phones (`compact` in `components/CookieConsent.tsx`), because the full one covered the Subscribe button. Keep the button clear of it at 360x640.
+- One screen only: name, why it exists (the guides share this stuff with each other anyway, Tom 2026-12-30), email box. Tom cut a longer version for having too much writing. The pictures are the four guides as small polaroids, each saying in the first person what you'll get from them in the newsletter (not their background), because the newsletter is about their personalities (Tom 2026-12-30). Tried and dropped: a generic city view, one issue's story photo, a dog with a label. Copy here uses the newsletter voice: joined-up, chatty sentences with the joke inside. No clipped taglines (like "came for a degree, never left"). The lines are drafts in the guides' names, based on `lib/guides.ts`; each guide agrees to or rewrites theirs before it goes live.
+- Readers never see the word "newsletter": it is "a free email", everywhere (Tom 2026-12-31). Fine in code and notes. The pitch is the stuff tour guides tell each other.
+- Newsletter words sound spoken, not written: a bit of waffle, "so yeah", "basically", the odd half-sentence. Not every sentence needs a joke on the end. Tidy grammar is the giveaway (Tom 2026-12-30).
+- No single story on this page or in the welcome email: each issue is only one example of what people get (Tom 2026-12-30). One exception, in Tom's own words: the welcome email teases his first issue (2027-01-01). Past editions are listed under the guides from the first one on, each appearing by itself once it is out (`app/our-norwich/editions.ts`); the welcome email links to that list (Tom 2027-01-01).
+- Each issue gets its own page (`/our-norwich/cow-tower` is the first), a copy of the email minus the bits that only work by email. You read the start, then `KeepReading.tsx` asks you to subscribe, as on Secret Norwich; signing up opens the rest there and then, "Not now" goes to the sign-up page. On the live site an issue's page is a 404 until its send date.
+- Section headings in issues are the size of the body text, bold and green. Title about 30px.
+- Sending is done in Resend, the same account as the booking system (Tom 2027-01-01). `lib/ourNorwichList.ts` adds each reader to the Our Norwich segment and fires `our_norwich.joined`, which starts the welcome email (a Resend Automation). Issues are Resend Broadcasts, checked and sent by Tom. Never send an issue as ordinary emails: those share the booking confirmations' daily allowance. Resend handles unsubscribes if the email contains `{{{RESEND_UNSUBSCRIBE_URL}}}`. Supabase stays the record of who signed up and from where.
+
 ### `/contact` — Contact
 Simple form (name, email, message) + WhatsApp link + Instagram handle.
 
