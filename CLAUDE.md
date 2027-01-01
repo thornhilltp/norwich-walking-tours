@@ -157,7 +157,7 @@ Standalone campaign page added 2026-08-14 (`45971df`). Not part of the core book
 - No single story on this page or in the welcome email: each issue is only one example of what people get (Tom 2026-12-30). Once about three issues have gone out, list past ones under the guides.
 - Each issue gets its own page (`/our-norwich/cow-tower` is the first), a copy of the email minus the bits that only work by email. You read the start, then `KeepReading.tsx` asks you to subscribe, as on Secret Norwich; signing up opens the rest there and then, "Not now" goes to the sign-up page. On the live site an issue's page is a 404 until its send date.
 - Section headings in issues are the size of the body text, bold and green. Title about 30px.
-- Sending, the welcome email and unsubscribe links are not built here.
+- Sending is done in Resend, the same account as the booking system (Tom 2027-01-01). `lib/ourNorwichList.ts` adds each reader to the Our Norwich segment and fires `our_norwich.joined`, which starts the welcome email (a Resend Automation). Issues are Resend Broadcasts, checked and sent by Tom. Never send an issue as ordinary emails: those share the booking confirmations' daily allowance. Resend handles unsubscribes if the email contains `{{{RESEND_UNSUBSCRIBE_URL}}}`. Supabase stays the record of who signed up and from where.
 
 ### `/contact` — Contact
 Simple form (name, email, message) + WhatsApp link + Instagram handle.

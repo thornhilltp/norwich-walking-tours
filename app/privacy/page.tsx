@@ -169,7 +169,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               <strong>Our Norwich</strong> sign-ups are stored in Supabase (AWS EU region)
-              and kept until you unsubscribe or ask us to delete them.
+              and Resend. If you unsubscribe, we stop emailing you and keep your address only so we
+              know not to. Ask us and we will delete it.
             </p>
             <p>
               <strong>Google Analytics data</strong> is retained for 14 months in accordance with
@@ -223,7 +224,8 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-5 space-y-1">
               <li>
                 <strong>Resend</strong>: receives your name and email address to deliver booking
-                confirmations, reminders, and contact form replies.
+                confirmations, reminders, and contact form replies. It also holds the Our Norwich
+                list (your email address) and sends those emails.
               </li>
               <li>
                 <strong>Supabase</strong>: hosts our booking database (AWS EU region). Stores
