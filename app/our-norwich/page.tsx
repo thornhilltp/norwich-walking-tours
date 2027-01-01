@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A free email about our fine city";
 const DESCRIPTION =
-  "A free monthly email about our favourite Norwich stories, from the guides at Norwich Free Walking Tours. History, folklore and mostly weird stuff.";
+  "A free monthly email about our favourite Norwich stories, from the guides at Norwich Free Walking Tours. History, folklore and weird stuff, and some of it's even true.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -47,11 +47,11 @@ export default function OurNorwichPage() {
                 Our Norwich
               </h1>
               <p className="text-balance mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
-                We&apos;ve started a free monthly email about our favourite Norwich stories.
+                We keep finding weird stuff about Norwich so we&apos;ve started a free monthly email.
               </p>
               <p className="text-balance mt-3 mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
-                It&apos;s the history, folklore and stories that we find that we share with each other. It&apos;s mostly
-                weird stuff.
+                It&apos;s the history, folklore and stories that we find that we share with each other. Some of it&apos;s
+                even true.
               </p>
               <NewsletterForm id="our-norwich-email" />
             </div>
