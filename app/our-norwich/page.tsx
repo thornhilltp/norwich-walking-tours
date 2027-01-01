@@ -27,13 +27,14 @@ const lora = { fontFamily: "var(--font-lora), Georgia, serif" } as const;
 //
 // Each guide speaks for themselves and says what you'll get from them in the
 // newsletter, not their life story (Tom 2026-12-30). Whole chatty sentences,
-// never clipped taglines. These are drafts in their names: each guide has to
-// agree to, or rewrite, theirs before this goes live.
+// never clipped taglines. Tom wrote these lines himself (2027-01-01), so don't
+// tidy them. Holly, Clara and Joolz still have to agree theirs before this goes
+// live.
 const GUIDES = [
-  { name: "Tom", hello: "Hi, I'm", line: ". I like the weird stories, the really nerdy ones, and also Norwich used to be one of the biggest cities in England, which I don't think gets talked about enough, so yeah, expect a lot of that.", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-3" },
-  { name: "Holly", hello: "I'm", line: ". I like the dark ones, and the funny ones, and honestly a lot of them are both. If there's no evidence for any of it I will tell you, but I'm still telling you the story.", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
-  { name: "Clara", hello: "I'm", line: ". Medieval gossip, that's me, so who fell out with who and who got caught. Also I'm probably going to ruin a story you really like, sorry about that.", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "-rotate-2" },
-  { name: "Joolz", hello: "I'm", line: ", I'm proper Norfolk and I do the ghosts. You don't have to believe in them, but maybe don't read mine right before bed.", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "rotate-3" },
+  { name: "Tom", hello: "Hi, I'm", line: ". I like old maps, weird and funny stories, the more unbelievable the better! As well as anything to do with travel and living here.", img: "/images/tour/tom-portrait-river.jpg", crop: "origin-[52%_12%] scale-[1.7]", tilt: "-rotate-3" },
+  { name: "Holly", hello: "I'm", line: ". I like the dark ones, and the funny stories, and honestly, if there's no evidence for any of it I will tell you, but I'm still telling you the story.", img: "/images/tour/holly-portrait.jpg", crop: "origin-[62%_14%] scale-[1.35]", tilt: "rotate-2" },
+  { name: "Clara", hello: "I'm", line: ". Medieval extraordinaire, that's me. If it's before the Battle of Bosworth, I am your woman!", img: "/images/tour/clara-portrait.jpg", crop: "object-[50%_30%]", tilt: "-rotate-2" },
+  { name: "Joolz", hello: "I'm", line: ", paranormal investigator cross history storyteller. You don't have to believe in ghosts, but maybe don't read mine right before bed!", img: "/images/guides/joolz.png", crop: "object-[34%_38%]", tilt: "rotate-3" },
 ];
 
 export default function OurNorwichPage() {
@@ -50,8 +51,7 @@ export default function OurNorwichPage() {
                 We keep finding weird stuff about Norwich so we&apos;ve started a free monthly email.
               </p>
               <p className="text-balance mt-2 mb-4 md:mt-3 md:mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
-                It&apos;s the history, folklore and stories that we find that we share with each other. Some of it&apos;s
-                even true.
+                It&apos;s the history, folklore and stories that we find that we share with each other.
               </p>
               <NewsletterForm id="our-norwich-email" />
             </div>
