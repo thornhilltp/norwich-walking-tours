@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
+import { EDITIONS } from "../editions";
 import { KeepReading } from "../KeepReading";
 
 // Issue 1 as a web page: the link to share, and the start of the archive.
-// Not linked from the sign-up page. On the live site it does not exist until the
-// email has gone out; previews and local builds always show it.
-const OUT = new Date("2027-01-14T08:00:00Z");
+// The sign-up page links here once it is out (see ../editions.ts). On the live
+// site it does not exist until the email has gone out; previews and local builds
+// always show it.
+const OUT = EDITIONS.find((e) => e.slug === "cow-tower")!.out;
 // Checked on every visit: a page cached as "not found" at build time never opens.
 export const dynamic = "force-dynamic";
 

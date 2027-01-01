@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { EDITIONS, isOut } from "./editions";
 import { NewsletterForm } from "./NewsletterForm";
 
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A free email about our fine city";
 const DESCRIPTION =
   "A free monthly email about our favourite Norwich stories, from the guides at Norwich Free Walking Tours. History, folklore and weird stuff, and some of it's even true.";
+
+// Rebuilt every ten minutes, so an edition shows up here once it has gone out.
+export const revalidate = 600;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,6 +43,7 @@ const GUIDES = [
 ];
 
 export default function OurNorwichPage() {
+  const past = EDITIONS.filter(isOut);
   return (
     <>
       <main className="bg-brand-bg pt-24">
@@ -77,6 +83,24 @@ export default function OurNorwichPage() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div id="editions" className="scroll-mt-28 mt-10 md:mt-14 text-center text-base md:text-lg text-brand-text" style={lora}>
+            <h2 className="!text-lg !font-bold !mb-1" style={{ ...lora, color: "#1F8054" }}>
+              Previous editions
+            </h2>
+            {past.length === 0 ? (
+              <p className="m-0">The first one&apos;s out on Thursday 14 January, and they&apos;ll all go here.</p>
+            ) : (
+              <ul className="list-none p-0 m-0">
+                {past.map((e) => (
+                  <li key={e.slug}>
+                    <Link href={`/our-norwich/${e.slug}`} className="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-brand-accent">
+                      {e.title}, by {e.by}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       </main>
