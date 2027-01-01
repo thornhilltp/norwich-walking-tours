@@ -40,16 +40,16 @@ export default function OurNorwichPage() {
   return (
     <>
       <main className="bg-brand-bg pt-24">
-        <section className="brand-container pt-5 pb-10 md:py-14">
+        <section className="brand-container pt-2 pb-10 md:py-14">
           <div className="grid gap-5 md:gap-8 lg:grid-cols-2 lg:gap-14 lg:items-center max-w-xl lg:max-w-5xl mx-auto">
             <div className="text-center">
               <h1 className="font-caveat font-bold leading-none text-7xl md:text-8xl text-brand-accent-text">
                 Our Norwich
               </h1>
-              <p className="text-balance mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
+              <p className="text-balance mt-3 md:mt-4 text-xl md:text-2xl leading-snug text-brand-text" style={lora}>
                 We keep finding weird stuff about Norwich so we&apos;ve started a free monthly email.
               </p>
-              <p className="text-balance mt-3 mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
+              <p className="text-balance mt-2 mb-4 md:mt-3 md:mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
                 It&apos;s the history, folklore and stories that we find that we share with each other. Some of it&apos;s
                 even true.
               </p>
