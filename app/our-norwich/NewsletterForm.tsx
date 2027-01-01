@@ -74,6 +74,13 @@ export function NewsletterForm({ id, from, onJoined }: { id: string; from?: stri
             : new Date() < FIRST_ISSUE
               ? "You're in. The first one lands on Thursday 14 January."
               : "You're in. Keep an eye out for the next one."}
+          {/* The welcome email comes from a new sending address, so early on
+              it can land in junk (it did in the first Hotmail test). */}
+          {status === "success" && (
+            <span className="block mt-1 font-normal">
+              We&apos;ve just sent you a hello. If you can&apos;t see it, have a look in your junk and tell it we&apos;re all right.
+            </span>
+          )}
         </span>
       </div>
     );
