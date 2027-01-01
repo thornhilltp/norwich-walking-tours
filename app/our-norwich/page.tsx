@@ -6,7 +6,7 @@ import { NewsletterForm } from "./NewsletterForm";
 const URL = "https://www.norwichfreewalkingtours.co.uk/our-norwich";
 const TITLE = "Our Norwich | A free email about our fine city";
 const DESCRIPTION =
-  "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email, twice a month.";
+  "Our favourite stories, tips and odd finds about our fine city, from the guides at Norwich Free Walking Tours. A free email, once a month.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,7 +48,7 @@ export default function OurNorwichPage() {
                 some weird thing one of us has just found out. Thought you might like it too.
               </p>
               <p className="text-balance mt-3 mb-5 text-base md:text-lg text-muted-foreground" style={lora}>
-                A free email, twice a month.
+                A free email, once a month.
               </p>
               <NewsletterForm id="our-norwich-email" />
             </div>
