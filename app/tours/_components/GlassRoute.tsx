@@ -87,6 +87,19 @@ export function GlassRoute({ children }: { children: ReactNode }) {
     return () => ro.disconnect();
   }, []);
 
+  // No hover on a touch screen, so each window lights up while it's in the
+  // middle of the screen. The CSS only uses this where there's no mouse.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !window.matchMedia("(hover: none)").matches) return;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.target.toggleAttribute("data-lit", e.isIntersecting)),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    el.querySelectorAll("[data-window]").forEach((w) => io.observe(w));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div ref={box} className={s.route}>
       <svg className={s.trail} aria-hidden="true">

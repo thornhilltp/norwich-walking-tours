@@ -301,15 +301,11 @@ export default async function FeministsFriarsFiresPage() {
           <GlassRoute>
             {stories.map((story, i) => (
               <div key={story.window} data-stop="" className={s.stop}>
-                <Image
-                  data-window=""
-                  src={`/images/windows/${story.window}.webp`}
-                  alt={story.alt}
-                  width={600}
-                  height={1368}
-                  sizes="(max-width: 820px) 190px, 270px"
-                  className={s.window}
-                />
+                {/* Lights up on hover, or on phones as it scrolls past (Tom 2027-01-01). */}
+                <div data-window="" className={s.window}>
+                  <Image src={`/images/windows/${story.window}.webp`} alt={story.alt} width={600} height={1368} sizes="(max-width: 820px) 190px, 270px" />
+                  <span aria-hidden="true" className={s.sun} />
+                </div>
                 <div data-text="" className={s.stopText}>
                   <span className={s.num} aria-hidden="true">
                     {i + 1}
